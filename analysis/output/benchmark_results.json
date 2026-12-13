@@ -1,0 +1,669 @@
+{
+  "generated_at": "2026-12-13T21:43:55+00:00",
+  "algorithms": {
+    "aml_screening": {
+      "corpus_size": 120,
+      "positives": 100,
+      "negatives": 20,
+      "baseline_levenshtein": {
+        "tp": 77,
+        "fp": 0,
+        "fn": 23,
+        "tn": 20,
+        "precision": 1.0,
+        "recall": 0.77,
+        "f1": 0.8701,
+        "fnr": 0.23,
+        "fpr": 0.0,
+        "mean_latency_us": 596.27,
+        "p95_latency_us": 911.7
+      },
+      "hybrid_multi_metric_phonetic": {
+        "tp": 97,
+        "fp": 0,
+        "fn": 3,
+        "tn": 20,
+        "precision": 1.0,
+        "recall": 0.97,
+        "f1": 0.9848,
+        "fnr": 0.03,
+        "fpr": 0.0,
+        "mean_latency_us": 2331.83,
+        "p95_latency_us": 3438.3
+      },
+      "per_stratum": {
+        "legal_form": {
+          "total": 20,
+          "baseline_detected": 20,
+          "hybrid_detected": 20
+        },
+        "typo": {
+          "total": 20,
+          "baseline_detected": 20,
+          "hybrid_detected": 20
+        },
+        "transposition": {
+          "total": 20,
+          "baseline_detected": 20,
+          "hybrid_detected": 20
+        },
+        "token_permutation": {
+          "total": 20,
+          "baseline_detected": 0,
+          "hybrid_detected": 20
+        },
+        "phonetic_alias": {
+          "total": 20,
+          "baseline_detected": 17,
+          "hybrid_detected": 17
+        },
+        "clean_negative": {
+          "total": 20,
+          "baseline_detected": 20,
+          "hybrid_detected": 20
+        }
+      }
+    },
+    "vasicek_mc": {
+      "analytical_vasicek": {
+        "total_ead": 16000000.0,
+        "portfolio_el": 1607215.5,
+        "vasicek_ul_999": 1801406.68,
+        "rwa": 22517583.56,
+        "expected_loss_rate": 0.100451
+      },
+      "stability": {
+        "psi": 0.549306,
+        "psi_status": "SIGNIFICANT_SHIFT",
+        "brier_score": 0.10017,
+        "auroc": 0.771407,
+        "ks_statistic": 0.550261
+      },
+      "convergence_sweep": [
+        {
+          "scenarios": 1000,
+          "elapsed_ms": 19.35,
+          "vasicek_ul": 1801406.68,
+          "rwa": 22517583.56,
+          "crude_el": 1586745.0,
+          "crude_se": 24699.23,
+          "antithetic_el": 1594710.0,
+          "antithetic_se": 18850.93,
+          "variance_reduction_ratio": 1.717,
+          "var99": 3690000.0,
+          "var999": 4635000.0,
+          "es999": 4635000.0
+        },
+        {
+          "scenarios": 5000,
+          "elapsed_ms": 87.23,
+          "vasicek_ul": 1801406.68,
+          "rwa": 22517583.56,
+          "crude_el": 1601766.0,
+          "crude_se": 10818.98,
+          "antithetic_el": 1590165.0,
+          "antithetic_se": 8256.48,
+          "variance_reduction_ratio": 1.717,
+          "var99": 3690000.0,
+          "var999": 4635000.0,
+          "es999": 4833000.0
+        },
+        {
+          "scenarios": 10000,
+          "elapsed_ms": 179.05,
+          "vasicek_ul": 1801406.68,
+          "rwa": 22517583.56,
+          "crude_el": 1600645.5,
+          "crude_se": 7720.84,
+          "antithetic_el": 1593499.5,
+          "antithetic_se": 5799.11,
+          "variance_reduction_ratio": 1.773,
+          "var99": 3690000.0,
+          "var999": 4635000.0,
+          "es999": 5022000.0
+        },
+        {
+          "scenarios": 50000,
+          "elapsed_ms": 934.84,
+          "vasicek_ul": 1801406.68,
+          "rwa": 22517583.56,
+          "crude_el": 1604630.7,
+          "crude_se": 3474.05,
+          "antithetic_el": 1600939.8,
+          "antithetic_se": 2622.6,
+          "variance_reduction_ratio": 1.755,
+          "var99": 3780000.0,
+          "var999": 4905000.0,
+          "es999": 5168700.0
+        }
+      ]
+    },
+    "kkt_syndicate": {
+      "cases": [
+        {
+          "total_limit": 500000.0,
+          "covered": 500000.0,
+          "baseline_bps": 87.5417,
+          "optimized_bps": 86.5,
+          "savings_bps": 1.0417,
+          "savings_eur": 52.08,
+          "baseline_hhi": 0.3785,
+          "optimized_hhi": 0.5,
+          "baseline_eff_insurers": 2.642,
+          "optimized_eff_insurers": 2.0,
+          "kkt_residual": 0.0,
+          "solver_us": 153.3
+        },
+        {
+          "total_limit": 1000000.0,
+          "covered": 1000000.0,
+          "baseline_bps": 87.5417,
+          "optimized_bps": 86.8125,
+          "savings_bps": 0.7292,
+          "savings_eur": 72.92,
+          "baseline_hhi": 0.3785,
+          "optimized_hhi": 0.4453,
+          "baseline_eff_insurers": 2.642,
+          "optimized_eff_insurers": 2.246,
+          "kkt_residual": 0.0,
+          "solver_us": 116.9
+        },
+        {
+          "total_limit": 2500000.0,
+          "covered": 2500000.0,
+          "baseline_bps": 87.5417,
+          "optimized_bps": 87.25,
+          "savings_bps": 0.2917,
+          "savings_eur": 72.92,
+          "baseline_hhi": 0.3785,
+          "optimized_hhi": 0.395,
+          "baseline_eff_insurers": 2.642,
+          "optimized_eff_insurers": 2.532,
+          "kkt_residual": 0.0,
+          "solver_us": 108.2
+        },
+        {
+          "total_limit": 5000000.0,
+          "covered": 5000000.0,
+          "baseline_bps": 87.5417,
+          "optimized_bps": 87.3958,
+          "savings_bps": 0.1458,
+          "savings_eur": 72.92,
+          "baseline_hhi": 0.3785,
+          "optimized_hhi": 0.385,
+          "baseline_eff_insurers": 2.642,
+          "optimized_eff_insurers": 2.597,
+          "kkt_residual": 9.313225746154785e-10,
+          "solver_us": 102.4
+        },
+        {
+          "total_limit": 10000000.0,
+          "covered": 10000000.0,
+          "baseline_bps": 87.5417,
+          "optimized_bps": 87.4688,
+          "savings_bps": 0.0729,
+          "savings_eur": 72.92,
+          "baseline_hhi": 0.3785,
+          "optimized_hhi": 0.3813,
+          "baseline_eff_insurers": 2.642,
+          "optimized_eff_insurers": 2.622,
+          "kkt_residual": 0.0,
+          "solver_us": 100.3
+        },
+        {
+          "total_limit": 13000000.0,
+          "covered": 12500000.0,
+          "baseline_bps": 87.32,
+          "optimized_bps": 87.32,
+          "savings_bps": 0.0,
+          "savings_eur": 0.0,
+          "baseline_hhi": 0.3888,
+          "optimized_hhi": 0.3888,
+          "baseline_eff_insurers": 2.572,
+          "optimized_eff_insurers": 2.572,
+          "kkt_residual": 0.0,
+          "solver_us": 23.6
+        }
+      ]
+    },
+    "altman_z": {
+      "cases": [
+        {
+          "company": "Lindenhof Pharma GmbH",
+          "z_score": 7.813,
+          "zone": "SAFE",
+          "implied_pd_1y": 0.010323,
+          "icr": 11.07,
+          "adjusted_z": 7.813,
+          "delta_equity_eur": 0.0,
+          "z_after_injection": 7.813012,
+          "closure_error": 0.0
+        },
+        {
+          "company": "Mittelstand Bau AG",
+          "z_score": 5.3303,
+          "zone": "GREY",
+          "implied_pd_1y": 0.111023,
+          "icr": 2.95,
+          "adjusted_z": 5.0803,
+          "delta_equity_eur": 1062908.6,
+          "z_after_injection": 5.85,
+          "closure_error": 8.881784197001252e-16
+        },
+        {
+          "company": "Weserland Logistik GmbH",
+          "z_score": 4.1544,
+          "zone": "GREY",
+          "implied_pd_1y": 0.28815,
+          "icr": 1.26,
+          "adjusted_z": 3.6544,
+          "delta_equity_eur": 2902156.84,
+          "z_after_injection": 5.85,
+          "closure_error": 0.0
+        },
+        {
+          "company": "Falkenried Handels AG",
+          "z_score": 2.3826,
+          "zone": "DISTRESS",
+          "implied_pd_1y": 0.704197,
+          "icr": -0.53,
+          "adjusted_z": 1.3826,
+          "delta_equity_eur": 4135546.21,
+          "z_after_injection": 5.85,
+          "closure_error": 8.881784197001252e-16
+        }
+      ]
+    }
+  },
+  "systems": {
+    "java_python_parity": {
+      "checks": [
+        {
+          "engine": "default-scoring /risk-capital",
+          "max_abs_diff": 3.725290298461914e-09,
+          "passed": true
+        },
+        {
+          "engine": "partner-compliance /screen-advanced",
+          "max_abs_diff": 0.0,
+          "phonetic_match": true,
+          "passed": true
+        },
+        {
+          "engine": "statement-analytics /altman-z",
+          "max_abs_diff": 0.0,
+          "passed": true
+        },
+        {
+          "engine": "syndicate-desk /optimize",
+          "max_abs_diff": 0.0,
+          "passed": true
+        }
+      ],
+      "all_passed": true
+    },
+    "http_latency": [
+      {
+        "name": "Nginx Gateway /healthz",
+        "path": "/healthz",
+        "requests": 250,
+        "concurrency": 1,
+        "ok_200": 250,
+        "rps": 85.6,
+        "mean_ms": 11.63,
+        "p50_ms": 14.25,
+        "p95_ms": 25.23,
+        "p99_ms": 27.41,
+        "max_ms": 28.23
+      },
+      {
+        "name": "Monolith (JRE 17, In-Memory)",
+        "path": "/api/platform/info",
+        "requests": 250,
+        "concurrency": 1,
+        "ok_200": 250,
+        "rps": 67.2,
+        "mean_ms": 14.84,
+        "p50_ms": 15.22,
+        "p95_ms": 29.94,
+        "p99_ms": 31.17,
+        "max_ms": 31.87
+      },
+      {
+        "name": "JRE 21 + Postgres On-Prem (Trade Credit)",
+        "path": "/api/trade-credit/portfolio",
+        "requests": 200,
+        "concurrency": 1,
+        "ok_200": 200,
+        "rps": 54.2,
+        "mean_ms": 18.36,
+        "p50_ms": 15.55,
+        "p95_ms": 32.21,
+        "p99_ms": 34.56,
+        "max_ms": 59.81
+      },
+      {
+        "name": "JRE 21 + Postgres Cloud-TLS (Partner Screening)",
+        "path": "/api/partner-compliance/monitoring",
+        "requests": 200,
+        "concurrency": 1,
+        "ok_200": 200,
+        "rps": 47.2,
+        "mean_ms": 21.07,
+        "p50_ms": 19.99,
+        "p95_ms": 32.68,
+        "p99_ms": 35.07,
+        "max_ms": 40.36
+      },
+      {
+        "name": "Concurrent JRE 21 + TLS (8 workers)",
+        "path": "/api/partner-compliance/monitoring",
+        "requests": 240,
+        "concurrency": 8,
+        "ok_200": 240,
+        "rps": 382.9,
+        "mean_ms": 19.91,
+        "p50_ms": 19.18,
+        "p95_ms": 28.71,
+        "p99_ms": 33.36,
+        "max_ms": 37.09
+      },
+      {
+        "name": "Engine: Vasicek + 10k Antithetic MC",
+        "path": "/api/default-scoring/risk-capital?scenarios=10000",
+        "requests": 60,
+        "concurrency": 1,
+        "ok_200": 60,
+        "rps": 40.1,
+        "mean_ms": 24.78,
+        "p50_ms": 23.0,
+        "p95_ms": 37.41,
+        "p99_ms": 48.76,
+        "max_ms": 48.76
+      },
+      {
+        "name": "Engine: Hybrid AML + Kölner Phonetik",
+        "path": "/api/partner-compliance/screen-advanced?name=Mustermann+Max&country=DE",
+        "requests": 200,
+        "concurrency": 1,
+        "ok_200": 200,
+        "rps": 54.1,
+        "mean_ms": 18.4,
+        "p50_ms": 14.88,
+        "p95_ms": 31.93,
+        "p99_ms": 34.89,
+        "max_ms": 45.96
+      },
+      {
+        "name": "Engine: Altman Z'' + Counterfactual Solver",
+        "path": "/api/statement-analytics/altman-z?equity=350000&totalAssets=6900000&ebit=-180000&interest=340000&currentAssets=2400000&currentLiab=3300000",
+        "requests": 200,
+        "concurrency": 1,
+        "ok_200": 200,
+        "rps": 57.7,
+        "mean_ms": 17.25,
+        "p50_ms": 12.89,
+        "p95_ms": 31.92,
+        "p99_ms": 33.77,
+        "max_ms": 46.03
+      },
+      {
+        "name": "Engine: KKT Convex Syndicate Optimizer",
+        "path": "/api/syndicate-desk/optimize?totalLimit=1000000&riskAversion=50",
+        "requests": 200,
+        "concurrency": 1,
+        "ok_200": 200,
+        "rps": 52.0,
+        "mean_ms": 19.16,
+        "p50_ms": 17.06,
+        "p95_ms": 32.32,
+        "p99_ms": 33.1,
+        "max_ms": 34.62
+      }
+    ],
+    "strangler_failover": {
+      "poll_interval_ms": 100,
+      "total_requests": 139,
+      "http_200": 139,
+      "http_errors": 0,
+      "availability_pct": 100.0,
+      "served_by_service": 31,
+      "served_by_monolith_fallback": 108,
+      "p50_ms": 18.84,
+      "p95_ms": 33.32,
+      "max_transition_ms": 367.01,
+      "cutback_to_java21_service_s": 9.05,
+      "monolith_takeover_observed_s": 0.01
+    },
+    "db_isolation_recovery": {
+      "cross_db_dns_blocked": true,
+      "db_published_host_ports": 0,
+      "outage_status_code": 503,
+      "hikari_fail_fast_ms": 2035.03,
+      "sibling_services_healthy": "9/9",
+      "zero_restart_recovered": true,
+      "recovery_time_s": 1.1
+    },
+    "container_footprint": {
+      "container_count": 26,
+      "total_mib": 2523.41,
+      "total_gib": 2.46,
+      "by_group": {
+        "gateway": {
+          "count": 1,
+          "total_mib": 14.65,
+          "min_mib": 14.65,
+          "max_mib": 14.65
+        },
+        "monolith": {
+          "count": 1,
+          "total_mib": 183.3,
+          "min_mib": 183.3,
+          "max_mib": 183.3
+        },
+        "product": {
+          "count": 10,
+          "total_mib": 1879.3,
+          "min_mib": 179.0,
+          "max_mib": 202.5
+        },
+        "database": {
+          "count": 10,
+          "total_mib": 316.31,
+          "min_mib": 13.04,
+          "max_mib": 34.79
+        },
+        "monitoring": {
+          "count": 4,
+          "total_mib": 129.85,
+          "min_mib": 0.6,
+          "max_mib": 81.13
+        }
+      },
+      "containers": [
+        {
+          "name": "CloudHosting_credit-underwriting-db",
+          "group": "database",
+          "mem_mib": 33.64,
+          "raw_mem": "33.64MiB / 128MiB",
+          "cpu": "0.00%"
+        },
+        {
+          "name": "CloudHosting_default-scoring-db",
+          "group": "database",
+          "mem_mib": 34.79,
+          "raw_mem": "34.79MiB / 128MiB",
+          "cpu": "0.05%"
+        },
+        {
+          "name": "CloudHosting_partner-compliance-db",
+          "group": "database",
+          "mem_mib": 13.04,
+          "raw_mem": "13.04MiB / 128MiB",
+          "cpu": "0.21%"
+        },
+        {
+          "name": "CloudHosting_statement-analytics-db",
+          "group": "database",
+          "mem_mib": 33.18,
+          "raw_mem": "33.18MiB / 128MiB",
+          "cpu": "0.09%"
+        },
+        {
+          "name": "CloudHosting_syndicate-desk-db",
+          "group": "database",
+          "mem_mib": 33.66,
+          "raw_mem": "33.66MiB / 128MiB",
+          "cpu": "0.12%"
+        },
+        {
+          "name": "OnPremises_integration-hub-db",
+          "group": "database",
+          "mem_mib": 32.77,
+          "raw_mem": "32.77MiB / 128MiB",
+          "cpu": "0.00%"
+        },
+        {
+          "name": "OnPremises_loan-origination-db",
+          "group": "database",
+          "mem_mib": 33.36,
+          "raw_mem": "33.36MiB / 128MiB",
+          "cpu": "6.54%"
+        },
+        {
+          "name": "OnPremises_pos-credit-db",
+          "group": "database",
+          "mem_mib": 33.49,
+          "raw_mem": "33.49MiB / 128MiB",
+          "cpu": "0.03%"
+        },
+        {
+          "name": "OnPremises_surety-bonds-db",
+          "group": "database",
+          "mem_mib": 34.37,
+          "raw_mem": "34.37MiB / 128MiB",
+          "cpu": "0.00%"
+        },
+        {
+          "name": "OnPremises_trade-credit-db",
+          "group": "database",
+          "mem_mib": 34.01,
+          "raw_mem": "34.01MiB / 128MiB",
+          "cpu": "6.81%"
+        },
+        {
+          "name": "risk-platform-frontend-1",
+          "group": "gateway",
+          "mem_mib": 14.65,
+          "raw_mem": "14.65MiB / 128MiB",
+          "cpu": "0.85%"
+        },
+        {
+          "name": "risk-platform-grafana-1",
+          "group": "monitoring",
+          "mem_mib": 81.13,
+          "raw_mem": "81.13MiB / 256MiB",
+          "cpu": "0.43%"
+        },
+        {
+          "name": "risk-platform-ki-auditor-1",
+          "group": "monitoring",
+          "mem_mib": 13.89,
+          "raw_mem": "13.89MiB / 128MiB",
+          "cpu": "0.03%"
+        },
+        {
+          "name": "risk-platform-prometheus-1",
+          "group": "monitoring",
+          "mem_mib": 34.23,
+          "raw_mem": "34.23MiB / 256MiB",
+          "cpu": "2.13%"
+        },
+        {
+          "name": "risk-platform-traffic-1",
+          "group": "monitoring",
+          "mem_mib": 0.6,
+          "raw_mem": "612KiB / 32MiB",
+          "cpu": "2.24%"
+        },
+        {
+          "name": "risk-platform-backend-1",
+          "group": "monolith",
+          "mem_mib": 183.3,
+          "raw_mem": "183.3MiB / 512MiB",
+          "cpu": "5.27%"
+        },
+        {
+          "name": "risk-platform-credit-underwriting-1",
+          "group": "product",
+          "mem_mib": 185.9,
+          "raw_mem": "185.9MiB / 320MiB",
+          "cpu": "0.28%"
+        },
+        {
+          "name": "risk-platform-default-scoring-1",
+          "group": "product",
+          "mem_mib": 202.5,
+          "raw_mem": "202.5MiB / 320MiB",
+          "cpu": "0.93%"
+        },
+        {
+          "name": "risk-platform-integration-hub-1",
+          "group": "product",
+          "mem_mib": 179.0,
+          "raw_mem": "179MiB / 320MiB",
+          "cpu": "0.24%"
+        },
+        {
+          "name": "risk-platform-loan-origination-1",
+          "group": "product",
+          "mem_mib": 185.0,
+          "raw_mem": "185MiB / 320MiB",
+          "cpu": "12.59%"
+        },
+        {
+          "name": "risk-platform-partner-compliance-1",
+          "group": "product",
+          "mem_mib": 192.3,
+          "raw_mem": "192.3MiB / 320MiB",
+          "cpu": "5.60%"
+        },
+        {
+          "name": "risk-platform-pos-credit-1",
+          "group": "product",
+          "mem_mib": 180.6,
+          "raw_mem": "180.6MiB / 320MiB",
+          "cpu": "11.12%"
+        },
+        {
+          "name": "risk-platform-statement-analytics-1",
+          "group": "product",
+          "mem_mib": 195.5,
+          "raw_mem": "195.5MiB / 320MiB",
+          "cpu": "0.61%"
+        },
+        {
+          "name": "risk-platform-surety-bonds-1",
+          "group": "product",
+          "mem_mib": 187.9,
+          "raw_mem": "187.9MiB / 320MiB",
+          "cpu": "5.94%"
+        },
+        {
+          "name": "risk-platform-syndicate-desk-1",
+          "group": "product",
+          "mem_mib": 186.0,
+          "raw_mem": "186MiB / 320MiB",
+          "cpu": "1.54%"
+        },
+        {
+          "name": "risk-platform-trade-credit-1",
+          "group": "product",
+          "mem_mib": 184.6,
+          "raw_mem": "184.6MiB / 320MiB",
+          "cpu": "1.82%"
+        }
+      ]
+    }
+  }
+}

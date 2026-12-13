@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>io.riskplatform</groupId>
+        <artifactId>risk-platform</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>risk-monolith</artifactId>
+    <name>risk-monolith</name>
+    <description>
+        Modularer Monolith (Ist-Zustand): alle zehn Produkt-Module in einem Prozess. Enthält keinen eigenen Code –
+        welche Produkte laufen, bestimmt allein der Klassenpfad.
+    </description>
+
+    <dependencies>
+        <dependency><groupId>io.riskplatform</groupId><artifactId>trade-credit</artifactId></dependency>
+        <dependency><groupId>io.riskplatform</groupId><artifactId>pos-credit</artifactId></dependency>
+        <dependency><groupId>io.riskplatform</groupId><artifactId>loan-origination</artifactId></dependency>
+        <dependency><groupId>io.riskplatform</groupId><artifactId>credit-underwriting</artifactId></dependency>
+        <dependency><groupId>io.riskplatform</groupId><artifactId>surety-bonds</artifactId></dependency>
+        <dependency><groupId>io.riskplatform</groupId><artifactId>integration-hub</artifactId></dependency>
+        <dependency><groupId>io.riskplatform</groupId><artifactId>statement-analytics</artifactId></dependency>
+        <dependency><groupId>io.riskplatform</groupId><artifactId>partner-compliance</artifactId></dependency>
+        <dependency><groupId>io.riskplatform</groupId><artifactId>default-scoring</artifactId></dependency>
+        <dependency><groupId>io.riskplatform</groupId><artifactId>syndicate-desk</artifactId></dependency>
+        <!-- Integration test of the product databases against real PostgreSQL (ADR-0006); versions from the Spring Boot BOM -->
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>app</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>io.riskplatform.PlatformApplication</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

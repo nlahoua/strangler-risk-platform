@@ -1,0 +1,697 @@
+# Enterprise Risk Platform — Cloud-Native Strangler Transformation - demonstrator
+#
+#   docker compose up -d --build --wait                      -> as-is: monolith with all ten products
+#   docker compose --profile services up -d --build --wait   -> target: every product in its own container
+#   docker compose up -d --build --wait statement-analytics partner-compliance default-scoring    -> carve out individual products (strangler)
+#   docker compose stop backend                              -> switch off the monolith, the services take over
+#   docker compose --profile monitoring up -d                -> Prometheus + Grafana (/grafana/) + load generator
+#
+#   Dashboard: http://localhost:5173 (port via WEB_PORT in .env); the page "Plattform-Betrieb" shows live
+#   which process serves which product.
+#   Standalone product apps (ADR-0005): http://localhost:5173/apps/<product>/ - UI from the product's container;
+#   direct access without the gateway only locally with deploy/docker-compose.direct.yml (ports 8101-8110).
+#   Database per product (ADR-0006): in the profile "services" every product container has its own PostgreSQL database
+#   in its own internal network db-<product> (1:1, no port); five "OnPremises_...", five "CloudHosting_..." (simulated, TLS).
+#   docker compose stop db-partner-compliance                              -> only Partner Screening reports "Datenbank nicht erreichbar" (503)
+#
+# Networks: "edge" for access from outside (Nginx only), "backend" internal without internet access for monolith and
+# services. Nginx (frontend) is dashboard and API gateway at the same time: /api/<product>/... goes to the container
+# <product> if it is running, otherwise to the monolith. HTTPS on the live server: see deploy/README.md (overlay with Caddy).
+name: risk-platform
+
+# Limit the logs of all containers (the load generator in the monitoring profile produces constant traffic).
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-product-service: &product-service
+  logging: *logging
+  # Group for the "Netzwerk" page (scripts/build_network_map.py); containers without a group appear under "Weitere"
+  labels:
+    io.riskplatform.group: product
+  profiles: ["services"]
+  restart: unless-stopped
+  expose:
+    - "8080"
+  mem_limit: 320m
+  networks:
+    - backend
+  healthcheck:
+    test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080' || exit 1"]
+    interval: 15s
+    timeout: 5s
+    retries: 10
+    start_period: 60s
+
+# Database per product (ADR-0006): PostgreSQL 17 in its own pair network, reachable only by the product container.
+x-product-db: &product-db
+  build:
+    context: ./deploy/db
+  image: risk-platform/db:latest
+  logging: *logging
+  profiles: ["services"]
+  restart: unless-stopped
+  mem_limit: 128m
+  command: ["postgres", "-c", "shared_buffers=16MB", "-c", "max_connections=20", "-c", "work_mem=2MB",
+            "-c", "maintenance_work_mem=16MB", "-c", "effective_cache_size=64MB", "-c", "max_wal_size=64MB",
+            "-c", "min_wal_size=32MB", "-c", "log_min_duration_statement=500"]
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U postgres -d $${POSTGRES_DB}"]
+    interval: 5s
+    timeout: 3s
+    retries: 20
+    start_period: 10s
+
+services:
+  # ------------------------------------------------------------------ As-is: modular monolith
+  backend:
+    labels:
+      io.riskplatform.group: monolith
+      io.riskplatform.title: "Modularer Monolith (Ist)"
+    build:
+      context: ./backend
+      target: monolith
+    image: risk-platform/backend:latest
+    logging: *logging
+    restart: unless-stopped
+    expose:
+      - "8080"
+    mem_limit: 512m
+    environment:
+      SERVICE_NAME: monolith
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080' || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+
+  # ------------------------------------------------------------------ Dashboard + API gateway
+  frontend:
+    labels:
+      io.riskplatform.group: gateway
+      io.riskplatform.title: "API-Gateway und Dashboard (Nginx)"
+    build:
+      context: ./frontend
+    image: risk-platform/frontend:latest
+    logging: *logging
+    restart: unless-stopped
+    ports:
+      - "${WEB_BIND:-0.0.0.0}:${WEB_PORT:-5173}:80"
+    mem_limit: 128m
+    networks:
+      - edge
+      - backend
+
+  # ------------------------------------------------------------------ Target: one container per product (profile "services")
+  trade-credit:
+    <<: *product-service
+    image: risk-platform/trade-credit:latest
+    environment:
+      SERVICE_NAME: trade-credit
+      PLATFORM_DB_ENABLED: "true"
+      PLATFORM_DB_CONTAINER: OnPremises_trade-credit-db
+      PLATFORM_DB_HOSTING: ON_PREMISES
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db-trade-credit:5432/trade_credit?sslmode=disable
+      SPRING_DATASOURCE_USERNAME: app
+      SPRING_DATASOURCE_PASSWORD: ${TRADE_CREDIT_DB_PASSWORD:-local-demo-trade-credit}
+    networks:
+      - backend
+      - db-trade-credit
+    depends_on:
+      db-trade-credit:
+        condition: service_healthy
+    build:
+      context: ./backend
+      target: service
+      additional_contexts:
+        frontend: ./frontend
+      args:
+        JAR: products/trade-credit/target/trade-credit-exec.jar
+        UI: trade-credit
+
+  pos-credit:
+    <<: *product-service
+    image: risk-platform/pos-credit:latest
+    environment:
+      SERVICE_NAME: pos-credit
+      PLATFORM_DB_ENABLED: "true"
+      PLATFORM_DB_CONTAINER: OnPremises_pos-credit-db
+      PLATFORM_DB_HOSTING: ON_PREMISES
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db-pos-credit:5432/pos_credit?sslmode=disable
+      SPRING_DATASOURCE_USERNAME: app
+      SPRING_DATASOURCE_PASSWORD: ${POS_CREDIT_DB_PASSWORD:-local-demo-pos-credit}
+    networks:
+      - backend
+      - db-pos-credit
+    depends_on:
+      db-pos-credit:
+        condition: service_healthy
+    build:
+      context: ./backend
+      target: service
+      additional_contexts:
+        frontend: ./frontend
+      args:
+        JAR: products/pos-credit/target/pos-credit-exec.jar
+        UI: pos-credit
+
+  loan-origination:
+    <<: *product-service
+    image: risk-platform/loan-origination:latest
+    environment:
+      SERVICE_NAME: loan-origination
+      PLATFORM_DB_ENABLED: "true"
+      PLATFORM_DB_CONTAINER: OnPremises_loan-origination-db
+      PLATFORM_DB_HOSTING: ON_PREMISES
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db-loan-origination:5432/loan_origination?sslmode=disable
+      SPRING_DATASOURCE_USERNAME: app
+      SPRING_DATASOURCE_PASSWORD: ${LOAN_ORIGINATION_DB_PASSWORD:-local-demo-loan-origination}
+    networks:
+      - backend
+      - db-loan-origination
+    depends_on:
+      db-loan-origination:
+        condition: service_healthy
+    build:
+      context: ./backend
+      target: service
+      additional_contexts:
+        frontend: ./frontend
+      args:
+        JAR: products/loan-origination/target/loan-origination-exec.jar
+        UI: loan-origination
+
+  credit-underwriting:
+    <<: *product-service
+    image: risk-platform/credit-underwriting:latest
+    environment:
+      SERVICE_NAME: credit-underwriting
+      PLATFORM_DB_ENABLED: "true"
+      PLATFORM_DB_CONTAINER: CloudHosting_credit-underwriting-db
+      PLATFORM_DB_HOSTING: CLOUD_HOSTING
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db-credit-underwriting:5432/credit_underwriting?sslmode=require
+      SPRING_DATASOURCE_USERNAME: app
+      SPRING_DATASOURCE_PASSWORD: ${CREDIT_UNDERWRITING_DB_PASSWORD:-local-demo-credit-underwriting}
+    networks:
+      - backend
+      - db-credit-underwriting
+    depends_on:
+      db-credit-underwriting:
+        condition: service_healthy
+    build:
+      context: ./backend
+      target: service
+      additional_contexts:
+        frontend: ./frontend
+      args:
+        JAR: products/credit-underwriting/target/credit-underwriting-exec.jar
+        UI: credit-underwriting
+
+  surety-bonds:
+    <<: *product-service
+    image: risk-platform/surety-bonds:latest
+    environment:
+      SERVICE_NAME: surety-bonds
+      PLATFORM_DB_ENABLED: "true"
+      PLATFORM_DB_CONTAINER: OnPremises_surety-bonds-db
+      PLATFORM_DB_HOSTING: ON_PREMISES
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db-surety-bonds:5432/surety_bonds?sslmode=disable
+      SPRING_DATASOURCE_USERNAME: app
+      SPRING_DATASOURCE_PASSWORD: ${SURETY_BONDS_DB_PASSWORD:-local-demo-surety-bonds}
+    networks:
+      - backend
+      - db-surety-bonds
+    depends_on:
+      db-surety-bonds:
+        condition: service_healthy
+    build:
+      context: ./backend
+      target: service
+      additional_contexts:
+        frontend: ./frontend
+      args:
+        JAR: products/surety-bonds/target/surety-bonds-exec.jar
+        UI: surety-bonds
+
+  integration-hub:
+    <<: *product-service
+    image: risk-platform/integration-hub:latest
+    environment:
+      SERVICE_NAME: integration-hub
+      PLATFORM_DB_ENABLED: "true"
+      PLATFORM_DB_CONTAINER: OnPremises_integration-hub-db
+      PLATFORM_DB_HOSTING: ON_PREMISES
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db-integration-hub:5432/integration_hub?sslmode=disable
+      SPRING_DATASOURCE_USERNAME: app
+      SPRING_DATASOURCE_PASSWORD: ${INTEGRATION_HUB_DB_PASSWORD:-local-demo-integration-hub}
+    networks:
+      - backend
+      - db-integration-hub
+    depends_on:
+      db-integration-hub:
+        condition: service_healthy
+    build:
+      context: ./backend
+      target: service
+      additional_contexts:
+        frontend: ./frontend
+      args:
+        JAR: products/integration-hub/target/integration-hub-exec.jar
+        UI: integration-hub
+
+  statement-analytics:
+    <<: *product-service
+    image: risk-platform/statement-analytics:latest
+    environment:
+      SERVICE_NAME: statement-analytics
+      PLATFORM_DB_ENABLED: "true"
+      PLATFORM_DB_CONTAINER: CloudHosting_statement-analytics-db
+      PLATFORM_DB_HOSTING: CLOUD_HOSTING
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db-statement-analytics:5432/statement_analytics?sslmode=require
+      SPRING_DATASOURCE_USERNAME: app
+      SPRING_DATASOURCE_PASSWORD: ${STATEMENT_ANALYTICS_DB_PASSWORD:-local-demo-statement-analytics}
+    networks:
+      - backend
+      - db-statement-analytics
+    depends_on:
+      db-statement-analytics:
+        condition: service_healthy
+    build:
+      context: ./backend
+      target: service
+      additional_contexts:
+        frontend: ./frontend
+      args:
+        JAR: products/statement-analytics/target/statement-analytics-exec.jar
+        UI: statement-analytics
+
+  partner-compliance:
+    <<: *product-service
+    image: risk-platform/partner-compliance:latest
+    environment:
+      SERVICE_NAME: partner-compliance
+      PLATFORM_DB_ENABLED: "true"
+      PLATFORM_DB_CONTAINER: CloudHosting_partner-compliance-db
+      PLATFORM_DB_HOSTING: CLOUD_HOSTING
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db-partner-compliance:5432/partner_compliance?sslmode=require
+      SPRING_DATASOURCE_USERNAME: app
+      SPRING_DATASOURCE_PASSWORD: ${PARTNER_COMPLIANCE_DB_PASSWORD:-local-demo-partner-compliance}
+    networks:
+      - backend
+      - db-partner-compliance
+    depends_on:
+      db-partner-compliance:
+        condition: service_healthy
+    build:
+      context: ./backend
+      target: service
+      additional_contexts:
+        frontend: ./frontend
+      args:
+        JAR: products/partner-compliance/target/partner-compliance-exec.jar
+        UI: partner-compliance
+
+  default-scoring:
+    <<: *product-service
+    image: risk-platform/default-scoring:latest
+    environment:
+      SERVICE_NAME: default-scoring
+      PLATFORM_DB_ENABLED: "true"
+      PLATFORM_DB_CONTAINER: CloudHosting_default-scoring-db
+      PLATFORM_DB_HOSTING: CLOUD_HOSTING
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db-default-scoring:5432/default_scoring?sslmode=require
+      SPRING_DATASOURCE_USERNAME: app
+      SPRING_DATASOURCE_PASSWORD: ${DEFAULT_SCORING_DB_PASSWORD:-local-demo-default-scoring}
+    networks:
+      - backend
+      - db-default-scoring
+    depends_on:
+      db-default-scoring:
+        condition: service_healthy
+    build:
+      context: ./backend
+      target: service
+      additional_contexts:
+        frontend: ./frontend
+      args:
+        JAR: products/default-scoring/target/default-scoring-exec.jar
+        UI: default-scoring
+
+  syndicate-desk:
+    <<: *product-service
+    image: risk-platform/syndicate-desk:latest
+    environment:
+      SERVICE_NAME: syndicate-desk
+      PLATFORM_DB_ENABLED: "true"
+      PLATFORM_DB_CONTAINER: CloudHosting_syndicate-desk-db
+      PLATFORM_DB_HOSTING: CLOUD_HOSTING
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db-syndicate-desk:5432/syndicate_desk?sslmode=require
+      SPRING_DATASOURCE_USERNAME: app
+      SPRING_DATASOURCE_PASSWORD: ${SYNDICATE_DESK_DB_PASSWORD:-local-demo-syndicate-desk}
+    networks:
+      - backend
+      - db-syndicate-desk
+    depends_on:
+      db-syndicate-desk:
+        condition: service_healthy
+    build:
+      context: ./backend
+      target: service
+      additional_contexts:
+        frontend: ./frontend
+      args:
+        JAR: products/syndicate-desk/target/syndicate-desk-exec.jar
+        UI: syndicate-desk
+
+  db-partner-compliance:
+    <<: *product-db
+    container_name: CloudHosting_partner-compliance-db
+    labels:
+      io.riskplatform.group: database
+      io.riskplatform.product: partner-compliance
+      io.riskplatform.hosting: cloud-hosting
+    environment:
+      POSTGRES_DB: partner_compliance
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:-local-demo-admin}
+      APP_DB_PASSWORD: ${PARTNER_COMPLIANCE_DB_PASSWORD:-local-demo-partner-compliance}
+      DB_TLS: "required"
+      DB_TLS_CN: db-partner-compliance
+    volumes:
+      - db-partner-compliance-data:/var/lib/postgresql/data
+    networks:
+      - db-partner-compliance
+
+  db-trade-credit:
+    <<: *product-db
+    container_name: OnPremises_trade-credit-db
+    labels:
+      io.riskplatform.group: database
+      io.riskplatform.product: trade-credit
+      io.riskplatform.hosting: on-premises
+    environment:
+      POSTGRES_DB: trade_credit
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:-local-demo-admin}
+      APP_DB_PASSWORD: ${TRADE_CREDIT_DB_PASSWORD:-local-demo-trade-credit}
+      DB_TLS: "off"
+      DB_TLS_CN: db-trade-credit
+    volumes:
+      - db-trade-credit-data:/var/lib/postgresql/data
+    networks:
+      - db-trade-credit
+
+  db-pos-credit:
+    <<: *product-db
+    container_name: OnPremises_pos-credit-db
+    labels:
+      io.riskplatform.group: database
+      io.riskplatform.product: pos-credit
+      io.riskplatform.hosting: on-premises
+    environment:
+      POSTGRES_DB: pos_credit
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:-local-demo-admin}
+      APP_DB_PASSWORD: ${POS_CREDIT_DB_PASSWORD:-local-demo-pos-credit}
+      DB_TLS: "off"
+      DB_TLS_CN: db-pos-credit
+    volumes:
+      - db-pos-credit-data:/var/lib/postgresql/data
+    networks:
+      - db-pos-credit
+
+  db-loan-origination:
+    <<: *product-db
+    container_name: OnPremises_loan-origination-db
+    labels:
+      io.riskplatform.group: database
+      io.riskplatform.product: loan-origination
+      io.riskplatform.hosting: on-premises
+    environment:
+      POSTGRES_DB: loan_origination
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:-local-demo-admin}
+      APP_DB_PASSWORD: ${LOAN_ORIGINATION_DB_PASSWORD:-local-demo-loan-origination}
+      DB_TLS: "off"
+      DB_TLS_CN: db-loan-origination
+    volumes:
+      - db-loan-origination-data:/var/lib/postgresql/data
+    networks:
+      - db-loan-origination
+
+  db-credit-underwriting:
+    <<: *product-db
+    container_name: CloudHosting_credit-underwriting-db
+    labels:
+      io.riskplatform.group: database
+      io.riskplatform.product: credit-underwriting
+      io.riskplatform.hosting: cloud-hosting
+    environment:
+      POSTGRES_DB: credit_underwriting
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:-local-demo-admin}
+      APP_DB_PASSWORD: ${CREDIT_UNDERWRITING_DB_PASSWORD:-local-demo-credit-underwriting}
+      DB_TLS: "required"
+      DB_TLS_CN: db-credit-underwriting
+    volumes:
+      - db-credit-underwriting-data:/var/lib/postgresql/data
+    networks:
+      - db-credit-underwriting
+
+  db-surety-bonds:
+    <<: *product-db
+    container_name: OnPremises_surety-bonds-db
+    labels:
+      io.riskplatform.group: database
+      io.riskplatform.product: surety-bonds
+      io.riskplatform.hosting: on-premises
+    environment:
+      POSTGRES_DB: surety_bonds
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:-local-demo-admin}
+      APP_DB_PASSWORD: ${SURETY_BONDS_DB_PASSWORD:-local-demo-surety-bonds}
+      DB_TLS: "off"
+      DB_TLS_CN: db-surety-bonds
+    volumes:
+      - db-surety-bonds-data:/var/lib/postgresql/data
+    networks:
+      - db-surety-bonds
+
+  db-integration-hub:
+    <<: *product-db
+    container_name: OnPremises_integration-hub-db
+    labels:
+      io.riskplatform.group: database
+      io.riskplatform.product: integration-hub
+      io.riskplatform.hosting: on-premises
+    environment:
+      POSTGRES_DB: integration_hub
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:-local-demo-admin}
+      APP_DB_PASSWORD: ${INTEGRATION_HUB_DB_PASSWORD:-local-demo-integration-hub}
+      DB_TLS: "off"
+      DB_TLS_CN: db-integration-hub
+    volumes:
+      - db-integration-hub-data:/var/lib/postgresql/data
+    networks:
+      - db-integration-hub
+
+  db-statement-analytics:
+    <<: *product-db
+    container_name: CloudHosting_statement-analytics-db
+    labels:
+      io.riskplatform.group: database
+      io.riskplatform.product: statement-analytics
+      io.riskplatform.hosting: cloud-hosting
+    environment:
+      POSTGRES_DB: statement_analytics
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:-local-demo-admin}
+      APP_DB_PASSWORD: ${STATEMENT_ANALYTICS_DB_PASSWORD:-local-demo-statement-analytics}
+      DB_TLS: "required"
+      DB_TLS_CN: db-statement-analytics
+    volumes:
+      - db-statement-analytics-data:/var/lib/postgresql/data
+    networks:
+      - db-statement-analytics
+
+  db-default-scoring:
+    <<: *product-db
+    container_name: CloudHosting_default-scoring-db
+    labels:
+      io.riskplatform.group: database
+      io.riskplatform.product: default-scoring
+      io.riskplatform.hosting: cloud-hosting
+    environment:
+      POSTGRES_DB: default_scoring
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:-local-demo-admin}
+      APP_DB_PASSWORD: ${DEFAULT_SCORING_DB_PASSWORD:-local-demo-default-scoring}
+      DB_TLS: "required"
+      DB_TLS_CN: db-default-scoring
+    volumes:
+      - db-default-scoring-data:/var/lib/postgresql/data
+    networks:
+      - db-default-scoring
+
+  db-syndicate-desk:
+    <<: *product-db
+    container_name: CloudHosting_syndicate-desk-db
+    labels:
+      io.riskplatform.group: database
+      io.riskplatform.product: syndicate-desk
+      io.riskplatform.hosting: cloud-hosting
+    environment:
+      POSTGRES_DB: syndicate_desk
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:-local-demo-admin}
+      APP_DB_PASSWORD: ${SYNDICATE_DESK_DB_PASSWORD:-local-demo-syndicate-desk}
+      DB_TLS: "required"
+      DB_TLS_CN: db-syndicate-desk
+    volumes:
+      - db-syndicate-desk-data:/var/lib/postgresql/data
+    networks:
+      - db-syndicate-desk
+
+  # ------------------------------------------------------------------ Monitoring (profile "monitoring")
+  # Prometheus collects the Actuator metrics of all processes; Grafana (through the gateway under /grafana/) displays them;
+  # the load generator calls the API in turn so that the measurements stay alive (synthetic load).
+  prometheus:
+    labels:
+      io.riskplatform.group: monitoring
+      io.riskplatform.title: "Prometheus · Messwerte"
+    profiles: ["monitoring"]
+    image: prom/prometheus:v3.5.0
+    logging: *logging
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=2d
+    volumes:
+      - ./deploy/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    mem_limit: 256m
+    networks:
+      - backend
+
+  grafana:
+    labels:
+      io.riskplatform.group: monitoring
+      io.riskplatform.title: "Grafana · Dashboards"
+    profiles: ["monitoring"]
+    image: grafana/grafana:12.1.0
+    logging: *logging
+    restart: unless-stopped
+    environment:
+      GF_SERVER_ROOT_URL: ${GRAFANA_ROOT_URL:-http://localhost:5173/grafana/}
+      GF_SERVER_SERVE_FROM_SUB_PATH: "true"
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_AUTH_BASIC_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_SECURITY_DISABLE_GRAVATAR: "true"
+      GF_USERS_DEFAULT_THEME: light
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/plattform-betrieb.json
+      GF_LOG_LEVEL: warn
+    volumes:
+      - ./deploy/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    mem_limit: 256m
+    networks:
+      - backend
+
+  traffic:
+    labels:
+      io.riskplatform.group: monitoring
+      io.riskplatform.title: "Lastgenerator (synthetisch)"
+    profiles: ["monitoring"]
+    image: alpine:3.22
+    logging: *logging
+    restart: unless-stopped
+    command: ["sh", "/traffic.sh"]
+    volumes:
+      - ./deploy/monitoring/traffic.sh:/traffic.sh:ro
+    mem_limit: 32m
+    networks:
+      - backend
+
+  # ------------------------------------------------------------------ KI-Auditor (telemetry airlock)
+  # Checks software, container state, network and regulation exclusively via metadata endpoints in the network
+  # "backend" (without access to the ten pair networks db-<product> and without business data, ADR-0006); outbound HTTPS
+  # to an online LLM (Claude, Gemini, ChatGPT) goes through "llm-egress" without a published port.
+  ki-auditor:
+    labels:
+      io.riskplatform.group: monitoring
+      io.riskplatform.title: "KI-Auditor · Telemetrie-Airlock"
+    build:
+      context: ./deploy/ki-auditor
+    image: risk-platform/ki-auditor:latest
+    logging: *logging
+    restart: unless-stopped
+    expose:
+      - "8090"
+    mem_limit: 128m
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-auto}
+      LLM_MODEL: ${LLM_MODEL:-claude-sonnet-5-5}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+    networks:
+      - backend
+      - llm-egress
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c 'import urllib.request; urllib.request.urlopen(\"http://127.0.0.1:8090/health\", timeout=3)' || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+networks:
+  edge:
+  backend:
+    internal: true
+  # Outbound HTTPS network only for the KI-Auditor (telemetry airlock to online LLMs), without a published port
+  llm-egress:
+  # Pair network: only syndicate-desk and its database (1:1, ADR-0006)
+  db-syndicate-desk:
+    internal: true
+  # Pair network: only default-scoring and its database (1:1, ADR-0006)
+  db-default-scoring:
+    internal: true
+  # Pair network: only statement-analytics and its database (1:1, ADR-0006)
+  db-statement-analytics:
+    internal: true
+  # Pair network: only integration-hub and its database (1:1, ADR-0006)
+  db-integration-hub:
+    internal: true
+  # Pair network: only surety-bonds and its database (1:1, ADR-0006)
+  db-surety-bonds:
+    internal: true
+  # Pair network: only credit-underwriting and its database (1:1, ADR-0006)
+  db-credit-underwriting:
+    internal: true
+  # Pair network: only loan-origination and its database (1:1, ADR-0006)
+  db-loan-origination:
+    internal: true
+  # Pair network: only pos-credit and its database (1:1, ADR-0006)
+  db-pos-credit:
+    internal: true
+  # Pair network: only trade-credit and its database (1:1, ADR-0006)
+  db-trade-credit:
+    internal: true
+  # Pair network: only partner-compliance and its database (1:1, ADR-0006)
+  db-partner-compliance:
+    internal: true
+
+# Data of the product databases (ADR-0006); to reset: see README "Datenbanken je Produkt"
+volumes:
+  db-partner-compliance-data:
+  db-trade-credit-data:
+  db-pos-credit-data:
+  db-loan-origination-data:
+  db-credit-underwriting-data:
+  db-surety-bonds-data:
+  db-integration-hub-data:
+  db-statement-analytics-data:
+  db-default-scoring-data:
+  db-syndicate-desk-data:

@@ -1,0 +1,59 @@
+/* "Netzwerk" page: diagram of all containers, networks and connections with live state */
+
+.net-card { padding-bottom: 1rem; }
+.net-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-bottom: .75rem; }
+.s-chip i.net-swatch, .net-swatch { display: inline-block; width: 18px; height: 0; border-radius: 0; border-top: 2px solid; box-shadow: none !important; margin-right: .4rem; vertical-align: middle; }
+.net-scroll { overflow-x: auto; background: #fff; border: 1px solid var(--hair); }
+.net-svg { display: block; font-family: var(--sans); }
+.net-scroll-hint { display: none; }
+@media (max-width: 1180px) { .net-scroll-hint { display: block; } }
+
+/* Networks */
+.net-region rect { fill: none; stroke: var(--hair); stroke-width: 1.2; }
+.net-region.is-backend rect { fill: #f3f6fa; stroke: #c9d5e3; }
+.net-region.is-edge rect { fill: none; stroke: var(--navy); stroke-dasharray: 6 4; }
+.net-region.is-pair rect { fill: none; stroke: #9cc0ea; stroke-dasharray: 3 3; }
+.net-region.is-other rect { stroke: var(--muted); stroke-dasharray: 4 4; }
+.net-region-label { font-size: 10.5px; font-weight: 700; letter-spacing: .04em; fill: var(--ink-2); }
+.net-lane { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; fill: var(--blue); }
+.net-family { font-size: 11px; font-weight: 700; fill: var(--ink-2); }
+.net-host { fill: #fff; stroke: var(--navy); stroke-width: 1.2; }
+.net-host-label { font-size: 11.5px; font-weight: 700; fill: var(--navy); }
+
+/* Container */
+.net-node { cursor: pointer; outline: none; }
+.net-box { fill: #fff; stroke: #b9c2cf; stroke-width: 1.2; }
+.net-node.is-gateway .net-box { fill: var(--navy); stroke: var(--navy); }
+.net-node.is-gateway .net-title, .net-node.is-gateway .net-sub, .net-node.is-gateway .net-metric { fill: #fff; }
+.net-node.is-monolith .net-box { stroke: var(--legacy); stroke-width: 2; }
+.net-node.is-product .net-box { stroke: var(--container); stroke-width: 2; }
+.net-node.is-database .net-box { fill: #f4f4f1; }
+.net-node.is-database .net-box { fill: #f1f0ec; stroke: #a9a8a0; }
+.net-node.is-database.is-cloud .net-box { fill: #e6f0fc; stroke: #7fa9dc; }
+.net-db-lid { fill: none; stroke: #b9c2cf; stroke-width: 1.2; }
+.net-node.is-monitoring .net-box { stroke: var(--total); }
+.net-node:hover .net-box, .net-node:focus-visible .net-box { stroke: var(--blue); stroke-width: 2.5; }
+.net-node.is-selected .net-box { stroke: var(--blue); stroke-width: 3; }
+.net-node:focus-visible .net-box { stroke-dasharray: 4 2; }
+.net-dot { stroke: #fff; stroke-width: 2; }
+.net-title { font-size: 11.5px; font-weight: 700; fill: var(--navy); }
+.net-node.is-product .net-title { font-size: 11px; }
+.net-sub { font-size: 10.5px; fill: var(--ink-2); }
+.net-dbname { font-size: 10.5px; fill: var(--navy); }
+.net-metric { font-size: 10.5px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* Details */
+.net-details { margin-top: 1rem; }
+.net-details-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.net-details-head code { overflow-wrap: anywhere; }
+.net-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: .5rem 1.25rem; margin: .5rem 0; }
+.net-metrics dt { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.net-metrics dd { margin: 0; overflow-wrap: anywhere; }
+.net-links { margin: .3rem 0 .5rem; padding-left: 1rem; font-size: .9rem; }
+.net-links li { margin: .2rem 0; overflow-wrap: anywhere; }
+
+/* Toolbar: active chips stay light so that the line patterns remain visible */
+.s-chip.net-chip[aria-pressed="true"] { background: #fff; color: var(--navy); border-color: var(--navy); font-weight: 700; }
+.s-chip.net-chip[aria-pressed="false"] { color: var(--muted); }
+.s-chip.net-chip[aria-pressed="false"] .net-swatch { opacity: .35; }
+.net-page .link-btn { text-align: left; }

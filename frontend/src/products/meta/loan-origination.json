@@ -1,0 +1,16 @@
+{
+  "slug": "loan-origination",
+  "id": "P03",
+  "name": "Core Loan Origination",
+  "segment": "Enterprise",
+  "aufgabe": "Vollautomatische Kredit- und Leasingentscheidung (Straight-Through-Processing), Rating und KWG-/MaRisk-konforme Risikosteuerung.",
+  "nutzen": "Finanzierungszusage in unter drei Sekunden, revisionssicher dokumentiert.",
+  "zielkunden": "Banken, Leasing, Factoring",
+  "apiBase": "/api/loan-origination",
+  "app": {
+    "subtitle": "Kredit- und Leasingentscheidung",
+    "listLabel": "Anträge",
+    "functionLabel": "Antrag entscheiden",
+    "port": 8103
+  }
+}

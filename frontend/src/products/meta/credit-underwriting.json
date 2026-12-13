@@ -1,0 +1,16 @@
+{
+  "slug": "credit-underwriting",
+  "id": "P04",
+  "name": "Core Credit Underwriting",
+  "segment": "Enterprise",
+  "aufgabe": "Bestandsführung, Underwriting und Policenverwaltung für Warenkreditversicherer, inklusive Portale.",
+  "nutzen": "Hohe Dunkelverarbeitungsquote: Limitanträge werden in großer Zahl automatisch entschieden.",
+  "zielkunden": "Warenkreditversicherer",
+  "apiBase": "/api/credit-underwriting",
+  "app": {
+    "subtitle": "Underwriting für Warenkreditversicherer",
+    "listLabel": "Limitanträge",
+    "functionLabel": "Limitantrag zeichnen",
+    "port": 8104
+  }
+}

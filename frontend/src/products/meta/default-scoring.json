@@ -1,0 +1,16 @@
+{
+  "slug": "default-scoring",
+  "id": "P09",
+  "name": "Default Risk AI",
+  "segment": "KI-Plattform",
+  "aufgabe": "Ausfallprognose aus Zahlungserfahrungen mit maschinellem Lernen; ein Sprachmodell liest PDF-Bilanzen aus.",
+  "nutzen": "Frühwarnung Wochen vor einer Insolvenz, mit nachvollziehbarer Begründung je Entscheidung.",
+  "zielkunden": "Alle Produkte (intern) und Kunden",
+  "apiBase": "/api/default-scoring",
+  "app": {
+    "subtitle": "Ausfallprognose mit erklärbarer KI",
+    "listLabel": "Unternehmen",
+    "functionLabel": "Prognose erklären",
+    "port": 8109
+  }
+}

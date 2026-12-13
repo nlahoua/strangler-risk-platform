@@ -1,0 +1,16 @@
+{
+  "slug": "trade-credit",
+  "id": "P01",
+  "name": "Core Trade Credit",
+  "segment": "Enterprise",
+  "aufgabe": "Zentrales Debitoren- und Kreditrisikomanagement: Bonitätsprüfung, Kreditlimits in Echtzeit, Konzernverflechtungen, Mahnwesen und Warenkreditversicherung.",
+  "nutzen": "Minimiert Forderungsausfälle, weil ungedeckte Lieferungen gar nicht erst entstehen.",
+  "zielkunden": "Industrie, Groß- und Energiehandel",
+  "apiBase": "/api/trade-credit",
+  "app": {
+    "subtitle": "Debitoren- und Kreditrisikomanagement",
+    "listLabel": "Debitoren",
+    "functionLabel": "Kreditlimit prüfen",
+    "port": 8101
+  }
+}

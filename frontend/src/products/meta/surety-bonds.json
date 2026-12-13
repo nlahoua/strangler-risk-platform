@@ -1,0 +1,16 @@
+{
+  "slug": "surety-bonds",
+  "id": "P05",
+  "name": "Core Surety Bonds",
+  "segment": "Enterprise",
+  "aufgabe": "Kompletter Bürgschafts-Lebenszyklus von Antrag über Policierung bis zur Urkunde.",
+  "nutzen": "Papierlose Sofort-Bürgschaft: digital in Minuten statt per Post.",
+  "zielkunden": "Kautionsversicherer und Bürgen",
+  "apiBase": "/api/surety-bonds",
+  "app": {
+    "subtitle": "Bürgschaftsverwaltung",
+    "listLabel": "Bürgschaften",
+    "functionLabel": "Bürgschaft ausstellen",
+    "port": 8105
+  }
+}

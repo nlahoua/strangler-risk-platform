@@ -1,0 +1,16 @@
+{
+  "slug": "statement-analytics",
+  "id": "P07",
+  "name": "Statement Analytics",
+  "segment": "SaaS",
+  "aufgabe": "Jahresabschlussanalyse nach HGB/IFRS mit Kennzahlen, Liquiditätsvorschau und Peer-Group-Benchmarks.",
+  "nutzen": "KI liest PDF-Bilanzen aus: Stunden werden zu Minuten, sofort einsatzbereit.",
+  "zielkunden": "KMU bis Konzern",
+  "apiBase": "/api/statement-analytics",
+  "app": {
+    "subtitle": "Jahresabschlussanalyse",
+    "listLabel": "Jahresabschlüsse",
+    "functionLabel": "Bilanz analysieren",
+    "port": 8107
+  }
+}

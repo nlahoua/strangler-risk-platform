@@ -1,0 +1,16 @@
+{
+  "slug": "pos-credit",
+  "id": "P02",
+  "name": "Core POS Credit",
+  "segment": "Enterprise · Branchen-Edition",
+  "aufgabe": "Bauobjekt- und Baustellenlimite mit schneller Bonitätsprüfung am Point of Sale.",
+  "nutzen": "Sofortige Kreditentscheidung an der Warenausgabe.",
+  "zielkunden": "Baustoffhandel",
+  "apiBase": "/api/pos-credit",
+  "app": {
+    "subtitle": "Limitprüfung am Point of Sale",
+    "listLabel": "Baustellen",
+    "functionLabel": "Warenausgabe prüfen",
+    "port": 8102
+  }
+}

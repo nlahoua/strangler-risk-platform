@@ -1,0 +1,135 @@
+[
+  {
+    "nr": 1,
+    "abschnitt": "Einleitung",
+    "tracker": "Titel",
+    "titel": "Enterprise Risk Platform – Ist-Analyse und Pfad zur containerisierten Zielarchitektur",
+    "bild": "slide-01.png"
+  },
+  {
+    "nr": 2,
+    "abschnitt": "Einleitung",
+    "tracker": "Executive Summary",
+    "titel": "Der Hebel liegt im Bestand: 46 % der KPIs im Legacy-Betrieb sind rot – die containerisierten Produkte zeigen, dass es anders geht",
+    "bild": "slide-02.png"
+  },
+  {
+    "nr": 3,
+    "abschnitt": "Ausgangslage und Methodik",
+    "tracker": "Ausgangslage",
+    "titel": "Zehn Produkte, 30 Module: 23 Module laufen noch auf On-Prem-Monolith, Middleware oder VM-Hosting",
+    "bild": "slide-03.png"
+  },
+  {
+    "nr": 4,
+    "abschnitt": "Ausgangslage und Methodik",
+    "tracker": "Messkonzept",
+    "titel": "24 KPIs in fünf Dimensionen machen den Migrationsfortschritt objektiv und wöchentlich messbar",
+    "bild": "slide-04.png"
+  },
+  {
+    "nr": 5,
+    "abschnitt": "Befunde",
+    "tracker": "Befund · Dimensionen",
+    "titel": "35 % aller KPI-Messungen verfehlen die Gelb-Schwelle – Test & DevOps ist mit 65 % Rot die größte Lücke",
+    "bild": "slide-05.png"
+  },
+  {
+    "nr": 6,
+    "abschnitt": "Befunde",
+    "tracker": "Befund · Plattformen",
+    "titel": "Der Rückstand konzentriert sich auf Core Integration Hub und den Core-Kern – die SaaS-Produkte liegen zu 83 % im Zielkorridor",
+    "bild": "slide-06.png"
+  },
+  {
+    "nr": 7,
+    "abschnitt": "Befunde",
+    "tracker": "Befund · Heatmap",
+    "titel": "Die Heatmap verortet den Handlungsbedarf: Core Integration Hub und die Core-Kernprodukte sind in Test & DevOps und Code-Qualität flächig rot",
+    "bild": "slide-07.png"
+  },
+  {
+    "nr": 8,
+    "abschnitt": "Befunde",
+    "tracker": "Befund · Lieferfähigkeit",
+    "titel": "Containerisierte Produkte liefern 3,5× häufiger aus – bei 4,8× kürzeren Builds und deutlich weniger fehlgeschlagenen Änderungen",
+    "bild": "slide-08.png"
+  },
+  {
+    "nr": 9,
+    "abschnitt": "Befunde",
+    "tracker": "Befund · Baseline-Stabilität",
+    "titel": "Die Baseline ist über acht Wochen stabil (Spannweite 2,2 Prozentpunkte) – künftige Veränderungen lassen sich der Migration zurechnen",
+    "bild": "slide-09.png"
+  },
+  {
+    "nr": 10,
+    "abschnitt": "Migrationspfad",
+    "tracker": "Priorisierung",
+    "titel": "Fünf hochkritische Module mit überdurchschnittlichem Handlungsdruck bilden den kritischen Kern der Migration",
+    "bild": "slide-10.png"
+  },
+  {
+    "nr": 11,
+    "abschnitt": "Migrationspfad",
+    "tracker": "Migrationspfad",
+    "titel": "Ein Pilot mit begrenztem Risiko ebnet den Weg – der kritische Kern folgt erst mit erprobtem Vorgehen",
+    "bild": "slide-11.png"
+  },
+  {
+    "nr": 12,
+    "abschnitt": "Migrationspfad",
+    "tracker": "Roadmap",
+    "titel": "In 24 Monaten vom Monolithen zur containerisierten Plattform – Java 21 LTS läuft als Querschnittsthema mit",
+    "bild": "slide-12.png"
+  },
+  {
+    "nr": 13,
+    "abschnitt": "Migrationspfad",
+    "tracker": "Zielpfad",
+    "titel": "Woran der Fortschritt gemessen wird: Der Rot-Anteil sinkt planmäßig von 35 % auf 29 % in Monat 6 und unter 1 % bis Monat 24",
+    "bild": "slide-13.png"
+  },
+  {
+    "nr": 14,
+    "abschnitt": "Migrationspfad",
+    "tracker": "Zielbild",
+    "titel": "Erreicht der Bestand das heutige Niveau der Container-Produkte, sinkt der Rot-Anteil von 35 % auf < 1 %",
+    "bild": "slide-14.png"
+  },
+  {
+    "nr": 15,
+    "abschnitt": "Migrationspfad",
+    "tracker": "Aufwand und Budget",
+    "titel": "Die Kern-Migration erfordert 1.000–1.560 Personentage – mit Infrastruktur, Lizenzen und Enablement liegt das Gesamtbild bei 1,4–2,7 Mio. €",
+    "bild": "slide-15.png"
+  },
+  {
+    "nr": 16,
+    "abschnitt": "Umsetzung",
+    "tracker": "Umsetzung",
+    "titel": "Akzeptanz entsteht durch Beteiligung: Architektenrunde, Piloten und messbare Ergebnisse im 90-Tage-Rhythmus",
+    "bild": "slide-16.png"
+  },
+  {
+    "nr": 17,
+    "abschnitt": "Umsetzung",
+    "tracker": "Entscheidungsbedarf",
+    "titel": "Drei Entscheidungen der Geschäftsführung ermöglichen den Start im ersten Quartal 2027",
+    "bild": "slide-17.png"
+  },
+  {
+    "nr": 18,
+    "abschnitt": "Anhang",
+    "tracker": "Anhang",
+    "titel": "KPI-Katalog mit Sollwerten und Ampelschwellen",
+    "bild": "slide-18.png"
+  },
+  {
+    "nr": 19,
+    "abschnitt": "Anhang",
+    "tracker": "Anhang",
+    "titel": "Datenbasis, Annahmen und Reproduzierbarkeit",
+    "bild": "slide-19.png"
+  }
+]

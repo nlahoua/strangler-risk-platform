@@ -1,0 +1,28 @@
+# HTTPS overlay: Caddy as TLS termination with an automatic Let's Encrypt certificate.
+#
+#   docker compose -f docker-compose.yml -f deploy/docker-compose.https.yml up -d --build
+#
+# Prerequisites: DOMAIN set in .env, the DNS A record points to the server, ports 80/443 free.
+# Set WEB_BIND=127.0.0.1 in .env so that the frontend is only reachable through Caddy.
+services:
+  caddy:
+    image: caddy:2.8-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN in .env setzen}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - edge
+    depends_on:
+      - frontend
+
+volumes:
+  caddy_data:
+  caddy_config:

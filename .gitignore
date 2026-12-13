@@ -1,0 +1,50 @@
+# Java / Maven
+target/
+*.class
+*.jar
+!**/.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs & Temp
+*.log
+tmp/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/dist-apps/
+
+# Frontend build artifacts
+frontend/*.tsbuildinfo
+
+# Presentation (generator dependencies, intermediate output; published copies live in frontend/public)
+presentation/node_modules/
+presentation/output/slides/
+presentation/output/slides.json
+presentation/output/slides-tech/
+presentation/output/slides-tech.json
+
+# Python
+__pycache__/
+.pytest_cache/
+
+# Local environment (server configuration)
+.env
+
+# Demo video pipeline
+demo/node_modules/
+demo/out/
+demo/.cache/
+demo/voice/
+demo/.env
+demo/*.onnx
+demo/*.onnx.json

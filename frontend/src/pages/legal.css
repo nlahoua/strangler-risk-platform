@@ -1,0 +1,112 @@
+/* "Legals" area (regulatory radar, implementation status) and its links (product cockpits, network, overview).
+   Complements styles.css and s-strategy.css, same tokens. */
+
+/* ---------- Filters ---------- */
+.l-selects { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: .1rem 0 .6rem; }
+.l-selects label { display: inline-flex; align-items: center; gap: .45rem; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.l-selects select { width: auto; min-width: 11.5rem; font-size: .86rem; padding: .3rem .45rem; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.l-scenario { display: flex; flex-wrap: wrap; gap: .4rem .5rem; align-items: center; margin: 0 0 .9rem; }
+.l-scenario .s-chip small { color: inherit; opacity: .8; }
+.l-scenario-note { margin: -.4rem 0 1rem; font-size: .88rem; color: #6b4e00; background: var(--amb-t); padding: .4rem .7rem; max-width: 860px; }
+.s-chip .l-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+
+/* ---------- Radar: legend (focus ring of the RadarPlot: s-strategy.css) ---------- */
+.l-radar-legend { margin: .6rem 0 0; justify-content: center; }
+
+/* ---------- Detail panel ---------- */
+@media (min-width: 981px) {
+  .l-detail { max-height: calc(100vh - 2rem); overflow-y: auto; overscroll-behavior: contain; }
+}
+.l-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: .75rem 0 0; }
+.l-facts > div { background: #fff; padding: .5rem .65rem; min-width: 0; }
+.l-facts dt { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin: 0; }
+.l-facts dd { margin: .15rem 0 0; font-family: var(--serif); font-size: 1.2rem; color: var(--navy); line-height: 1.2; }
+.l-facts dd small { display: block; font-family: var(--sans); font-size: .75rem; color: var(--muted); margin-top: .15rem; }
+.l-chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+.l-pkg { background: #fff; padding: .6rem .75rem .4rem; margin-top: .55rem; }
+.l-pkg-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem .6rem; }
+.l-pkg-head strong { color: var(--navy); font-size: .92rem; }
+.l-pkg-meta { font-size: .8rem; color: var(--ink-2); margin: .15rem 0 .2rem; display: flex; flex-wrap: wrap; gap: .3rem .5rem; align-items: center; }
+.l-reqs { list-style: none; margin: .2rem 0 0; padding: 0; }
+.l-req { border-top: 1px solid var(--hair); padding: .45rem 0 .4rem; }
+.l-req-head { display: flex; flex-wrap: wrap; gap: .25rem; align-items: center; }
+.l-req-title { margin: .25rem 0 .1rem; font-size: .88rem; color: var(--ink); line-height: 1.35; }
+.l-req-meta { margin: .1rem 0 0; font-size: .78rem; color: var(--ink-2); overflow-wrap: anywhere; line-height: 1.4; }
+.l-req-meta code { font-size: .74rem; }
+.l-source { overflow-wrap: anywhere; }
+
+/* ---------- Ring list ---------- */
+.l-ringlist .s-blip-btn small { max-width: 8rem; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Live check ---------- */
+.l-live-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.l-live-list > li {
+  background: #fff; padding: .6rem .75rem; display: grid; grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr);
+  gap: .3rem 1rem; align-items: start;
+}
+.l-live-title strong { display: block; color: var(--navy); font-size: .9rem; }
+.l-live-title small { color: var(--muted); font-size: .76rem; }
+.l-live-result { display: flex; flex-wrap: wrap; gap: .3rem .5rem; align-items: baseline; font-size: .88rem; color: var(--ink-2); min-width: 0; }
+.l-live-items { grid-column: 2; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem .35rem; }
+.l-live-items li { display: inline-flex; align-items: center; gap: .3rem; font-size: .75rem; padding: .05rem .45rem; border: 1px solid var(--hair); background: #fbfbfa; color: var(--ink); }
+.l-live-items i { width: 8px; height: 8px; border-radius: 50%; background: #c9c8c2; flex: none; }
+.l-live-items .is-ok i { background: var(--good); }
+.l-live-items .is-gap i { background: var(--warn); }
+.l-live-items .is-down i { background: var(--crit); }
+.l-live-items .is-fallback i { background: #7d7c76; }
+.l-live-word { color: var(--ink-2); }
+
+/* ---------- Implementation status: metrics, matrix, layers ---------- */
+.l-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: .75rem; margin: 1.25rem 0; }
+.l-kpis .stat { padding: .9rem 1rem; }
+.l-kpis .stat-value { font-size: 1.75rem; }
+.l-kpi-id { font-size: .72rem; font-weight: 700; letter-spacing: .08em; color: var(--blue); }
+.l-matrix { border-collapse: separate; border-spacing: 0; min-width: 900px; }
+.l-matrix th, .l-matrix td { border-bottom: 2px solid #fff; border-right: 2px solid #fff; }
+.l-matrix thead th { vertical-align: bottom; font-size: .78rem; padding: .45rem .4rem; text-align: center; line-height: 1.25; }
+.l-matrix thead th:first-child { text-align: left; }
+.l-matrix thead th small { display: block; font-weight: 400; font-size: .68rem; color: #c9d6e6; margin-top: .15rem; }
+.l-matrix tbody th { font-weight: 400; font-size: .84rem; min-width: 11rem; background: #fff; position: sticky; left: 0; z-index: 1; }
+.l-matrix td { padding: 0; text-align: center; font-variant-numeric: tabular-nums; font-size: .82rem; }
+.l-matrix td a { display: block; padding: .38rem .3rem; color: var(--ink); text-decoration: none; }
+.l-matrix td a:hover, .l-matrix td a:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.l-matrix td.is-na { color: var(--muted); background: #fbfbfa; }
+.l-matrix td.is-total { font-weight: 700; }
+.l-schichten { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: .6rem; margin-top: .8rem; }
+.l-schicht { display: block; background: #fff; border: 1px solid var(--hair); padding: .65rem .8rem; color: var(--ink); text-decoration: none; }
+.l-schicht:hover, .l-schicht:focus-visible { border-color: var(--blue); }
+.l-schicht strong { display: block; color: var(--navy); font-size: .88rem; }
+.l-schicht span { font-family: var(--serif); font-size: 1.4rem; color: var(--navy); }
+.l-schicht small { display: block; color: var(--ink-2); font-size: .76rem; margin-top: .1rem; }
+.l-legend-inline { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .8rem; color: var(--ink-2); margin: .6rem 0 0; }
+.l-legend-inline span { display: inline-flex; align-items: center; gap: .35rem; }
+.l-legend-inline i { width: 12px; height: 12px; display: inline-block; }
+
+/* ---------- Deadline timeline ---------- */
+.l-timeline { position: relative; overflow-x: auto; overflow-y: visible; }
+.l-timeline svg { display: block; }
+.l-timeline text { font-family: var(--sans); }
+.l-timeline .l-tl-row:hover .l-tl-hit { fill: rgba(42, 120, 214, .06); }
+
+/* ---------- Gap list, audit ---------- */
+.l-gaps .td-content code, .l-gaps td code { font-size: .74rem; overflow-wrap: anywhere; }
+.l-cell-title { display: block; font-size: .86rem; line-height: 1.35; }
+.l-cell-sub { display: block; font-size: .76rem; color: var(--ink-2); line-height: 1.35; margin-top: .1rem; overflow-wrap: anywhere; }
+.l-badges { display: flex; flex-wrap: wrap; gap: .25rem; }
+.l-count { font-size: .85rem; color: var(--ink-2); margin: .3rem 0 0; }
+.l-more { display: flex; justify-content: center; padding: .85rem 0 .1rem; }
+
+
+/* ---------- Links ---------- */
+.l-shield { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .8rem; background: var(--tint); padding: .55rem .85rem; margin: 0 0 1rem; font-size: .9rem; max-width: 900px; border-left: 4px solid var(--navy); }
+.l-shield strong { color: var(--navy); }
+.l-flow-note { font-size: .88rem; color: var(--ink-2); margin: .6rem 0 0; }
+
+/* ---------- Narrow ---------- */
+@media (max-width: 640px) {
+  .l-live-list > li { grid-template-columns: minmax(0, 1fr); }
+  .l-live-items { grid-column: 1; }
+  .l-facts { grid-template-columns: minmax(0, 1fr); }
+  .l-selects select { min-width: 0; width: 100%; }
+  .l-selects label { flex: 1 1 100%; flex-wrap: wrap; }
+}

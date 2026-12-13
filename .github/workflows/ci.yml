@@ -1,0 +1,196 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  java-backend:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # 17: code baseline and runtime of the monolith; 21: runtime of the product containers (ADR-0004)
+        java: [ '17', '21' ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: ${{ matrix.java }}
+          cache: maven
+      - name: Build + Tests backend (JUnit, MockMvc)
+        working-directory: backend
+        run: mvn -B verify
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Eigenständige Produkt-Apps bauen und Bündel-Isolation prüfen (ADR-0005)
+        working-directory: frontend
+        run: |
+          npm run build:apps
+          npm run check:apps
+
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Mockups + Konsistenz Ist-Analyse (Excel ↔ Auswertung ↔ JSON)
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install pytest openpyxl pyyaml
+          python3 -m pytest tests/ -q
+
+  presentation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Präsentation aus den Analyse-Ergebnissen erzeugen
+        working-directory: presentation
+        run: |
+          npm ci
+          node build_deck.js
+          node build_tech_deck.js
+
+  demo-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: demo/package-lock.json
+      - name: Demo-Video-Pipeline (Lint, Typprüfung, Unit-Tests)
+        working-directory: demo
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm test
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: [ java-backend, frontend ]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Images bauen und starten
+        run: docker compose up -d --build --wait --wait-timeout 180
+      - name: Smoke-Test über Nginx (UI, API-Proxy, Daten, Downloads)
+        run: |
+          set -e
+          base=http://localhost:5173
+          curl -fsS $base/healthz
+          curl -fsS $base/ | grep -q "Enterprise Risk Platform — Cloud-Native Strangler Transformation"
+          curl -fsS $base/ist-analyse | grep -q '<div id="root">'
+          curl -fsS $base/api/trade-credit/credit-limits | grep -q "Musterbau"
+          curl -fsS "$base/api/default-scoring/predict?daysPastDue=45&cancellations=5&lateRatio=0.6" | grep -q '"defaultProbability"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$base/api/default-scoring/predict?daysPastDue=-1&cancellations=0&lateRatio=0.1")" = "400"
+          curl -fsS $base/api/platform/info | grep -q '"javaVersion"'
+          curl -fsS $base/data/baseline_results.json | grep -q '"stichtag_kw"'
+          curl -fsS -o /dev/null $base/downloads/RiskPlatform_Ist-Analyse_Migrationspfad.pptx
+          curl -fsS -o /dev/null $base/slides/slide-01.png
+          curl -fsSI $base/ | grep -qi "x-robots-tag: noindex"
+          # As-is state: the monolith serves all ten products, without its own database
+          curl -fsS $base/api/integration-hub/service-info | grep -q '"deployment":"MONOLITH"'
+          curl -fsS $base/api/integration-hub/service-info | grep -q '"database":null'
+          # Without a product container there is no standalone app: notice page with 503 (ADR-0005)
+          test "$(curl -s -o /dev/null -w '%{http_code}' $base/apps/partner-compliance/)" = "503"
+      - name: Zielbild – jedes Produkt im eigenen Container (Profil „services“)
+        run: |
+          set -e
+          docker compose --profile services up -d --build --wait --wait-timeout 300
+          base=http://localhost:5173
+          sleep 5    # Nginx re-resolves container names every 2 s
+          for p in trade-credit pos-credit loan-origination credit-underwriting surety-bonds integration-hub statement-analytics partner-compliance default-scoring syndicate-desk; do
+            info=$(curl -fsS "$base/api/$p/service-info")
+            echo "$info" | grep -q '"deployment":"SERVICE"' || { echo "$p läuft nicht im eigenen Container"; exit 1; }
+            # Java migration per product (ADR-0004): the same bytecode on the Java 21 runtime
+            echo "$info" | grep -q '"javaVersion":"21"' || { echo "$p läuft nicht auf der Java-21-Laufzeit"; exit 1; }
+          done
+          curl -fsS $base/api/platform/info | grep -q '"javaVersion":"17"' || { echo "Monolith läuft nicht auf Java 17"; exit 1; }
+          # Standalone apps (ADR-0005): per product the UI from its own container, its own title, files retrievable
+          for p in trade-credit pos-credit loan-origination credit-underwriting surety-bonds integration-hub statement-analytics partner-compliance default-scoring syndicate-desk; do
+            html=$(curl -fsS "$base/apps/$p/") || { echo "/apps/$p/ nicht erreichbar"; exit 1; }
+            echo "$html" | grep -q '<title>' || { echo "/apps/$p/ ohne Titel"; exit 1; }
+            js=$(echo "$html" | grep -o 'assets/[^"]*\.js' | head -1)
+            curl -fsS -o /dev/null "$base/apps/$p/$js" || { echo "/apps/$p/$js fehlt"; exit 1; }
+          done
+          test "$(curl -s -o /dev/null -w '%{http_code}' $base/apps/partner-compliance/actuator/prometheus)" = "404"
+          # Database per product (ADR-0006): 22 containers, each product with its own database of the matching hosting class
+          test "$(docker compose --profile services ps --status running -q | wc -l)" -ge 22
+          for p in trade-credit pos-credit loan-origination surety-bonds integration-hub; do
+            curl -fsS $base/api/$p/service-info | grep -q "\"container\":\"OnPremises_$p-db\".*\"status\":\"UP\".*\"tls\":false" || { echo "$p: Datenbank"; exit 1; }
+          done
+          for p in credit-underwriting statement-analytics partner-compliance default-scoring syndicate-desk; do
+            curl -fsS $base/api/$p/service-info | grep -q "\"container\":\"CloudHosting_$p-db\".*\"status\":\"UP\".*\"tls\":true" || { echo "$p: Datenbank/TLS"; exit 1; }
+          done
+          # Isolation: no other container reaches a product's database; no published ports
+          if docker compose exec -T credit-underwriting getent hosts db-partner-compliance; then echo "db-partner-compliance aus credit-underwriting erreichbar"; exit 1; fi
+          test -z "$(docker port CloudHosting_partner-compliance-db)"
+          # Simulation: events appear within 60 s
+          for i in $(seq 1 12); do
+            n=$(curl -fsS "$base/api/partner-compliance/activity?limit=100" | grep -o '"id":' | wc -l)
+            [ "$n" -gt 0 ] && break; sleep 5
+          done
+          [ "$n" -gt 0 ] || { echo "keine Simulationsereignisse"; exit 1; }
+          # Strangler fig (ADR-0001): a stopped product container is handed to the monolith without restarting the
+          # gateway - no request fails, none waits for more than the connect timeout (250 ms) plus processing
+          docker compose stop partner-compliance
+          for i in 1 2 3 4 5 6 7 8; do
+            m=$(curl -s -o /tmp/partner-compliance.json -w '%{http_code} %{time_total}' "$base/api/partner-compliance/service-info")
+            grep -q '"deployment":"MONOLITH"' /tmp/partner-compliance.json || { echo "partner-compliance: kein Rückfall auf den Monolithen ($m)"; exit 1; }
+            echo "$m" | awk '{ exit !($1 == 200 && $2 < 1.5) }' || { echo "partner-compliance: Rückfall fehlerhaft oder zu langsam ($m)"; exit 1; }
+            sleep 1
+          done
+          docker compose --profile services start partner-compliance
+          for i in $(seq 1 45); do
+            curl -fsS "$base/api/partner-compliance/service-info" | grep -q '"deployment":"SERVICE"' && break; sleep 2
+          done
+          curl -fsS "$base/api/partner-compliance/service-info" | grep -q '"deployment":"SERVICE"' || { echo "partner-compliance kehrt nicht in den eigenen Container zurück"; exit 1; }
+          # A database outage only affects its own product; afterwards it recovers without a restart
+          docker compose stop db-partner-compliance
+          test "$(curl -s -o /dev/null -w '%{http_code}' $base/api/partner-compliance/monitoring)" = "503"
+          curl -fsS $base/api/default-scoring/portfolio > /dev/null
+          docker compose --profile services start db-partner-compliance
+          for i in $(seq 1 30); do
+            c=$(curl -s -o /dev/null -w '%{http_code}' $base/api/partner-compliance/monitoring); [ "$c" = "200" ] && break; sleep 2
+          done
+          test "$c" = "200"
+          # Switch off the monolith: the products and their apps keep running without it
+          docker compose stop backend
+          curl -fsS $base/api/integration-hub/topology > /dev/null
+          curl -fsS "$base/api/default-scoring/predict?daysPastDue=45&cancellations=5&lateRatio=0.6" | grep -q '"defaultProbability"'
+          curl -fsS -o /dev/null $base/apps/default-scoring/
+      - name: Direktzugriff ohne Gateway (Overlay, ADR-0005)
+        run: |
+          set -e
+          docker compose -f docker-compose.yml -f deploy/docker-compose.direct.yml --profile services up -d --wait --no-deps partner-compliance
+          docker compose stop frontend
+          curl -fsS http://127.0.0.1:8108/ | grep -q '<title>'
+          curl -fsS http://127.0.0.1:8108/api/partner-compliance/monitoring > /dev/null
+      - name: Logs bei Fehler
+        if: failure()
+        run: docker compose --profile services logs
+      - name: Aufräumen
+        if: always()
+        run: docker compose -f docker-compose.yml -f deploy/docker-compose.direct.yml --profile services down -v

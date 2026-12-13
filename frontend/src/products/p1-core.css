@@ -1,0 +1,70 @@
+/* Page-local styles of the five Core Risk cockpits (agent P1). They use the tokens from styles.css. */
+.p1-result-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .75rem; margin-bottom: .8rem; }
+.p1-big { font-family: var(--serif); font-size: 1.8rem; color: var(--navy); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.p1-reason { margin: .7rem 0 .25rem; }
+.p1-steps { list-style: none; padding: 0; margin: .5rem 0 .75rem; display: flex; flex-direction: column; gap: .45rem; }
+.p1-steps li { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); gap: .5rem; align-items: start; font-size: .9rem; }
+.p1-steps li strong { color: var(--navy); }
+.p1-steps li span.detail { display: block; color: var(--ink-2); font-size: .85rem; }
+.p1-tick { width: 1.3rem; height: 1.3rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 700; color: #fff; }
+.p1-tick.ok { background: var(--good); }
+.p1-tick.no { background: var(--crit); }
+.p1-tick.idle { background: var(--w4); color: var(--ink); }
+.p1-rules { list-style: none; padding: 0; margin: .25rem 0 .75rem; display: grid; gap: .5rem; counter-reset: r; }
+.p1-rules li { background: #fff; padding: .55rem .75rem; display: flex; flex-direction: column; counter-increment: r; font-size: .9rem; }
+.p1-rules li strong { color: var(--navy); }
+.p1-rules li strong::before { content: counter(r) " · "; color: var(--blue); }
+.p1-rules li span { color: var(--ink-2); font-size: .86rem; }
+.p1-note { background: var(--amb-t); border-left: 4px solid var(--warn); padding: .5rem .75rem; margin: .5rem 0; font-size: .9rem; }
+.p1-trail { margin: .5rem 0 0; padding-left: 1.3rem; color: var(--ink-2); font-size: .88rem; }
+.p1-trail li { margin: .15rem 0; }
+
+.p1-stack { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+.p1-stack > .chart-card { margin: 0; }
+.p1-stack > .chart-card:last-child { flex: 1; }
+.p1-split { display: grid; gap: 1.1rem; margin-top: .25rem; }
+.p1-subhead { margin: 0 0 .3rem; font-size: .95rem; color: var(--navy); }
+
+/* STP decision tree: columns main path | arrow | outcome */
+.p1-tree { display: grid; grid-template-columns: minmax(0, 1.25fr) 4.2rem minmax(0, 1fr); align-items: center; }
+.p1-node.off { opacity: .45; }
+.p1-check { display: flex; align-items: center; gap: .4rem; margin-top: .35rem !important; font-weight: 700; color: var(--ink) !important; }
+.p1-outcome { border: 1px solid var(--hair); border-left: 4px solid var(--w4); background: #fff; padding: .55rem .7rem; font-size: .9rem; opacity: .5; }
+.p1-outcome span { display: block; font-size: .78rem; color: var(--ink-2); }
+.p1-outcome.is-ok { border-left-color: var(--good); background: var(--grn-t); opacity: 1; }
+.p1-outcome.is-warn { border-left-color: var(--warn); background: var(--amb-t); opacity: 1; }
+.p1-outcome.is-bad { border-left-color: var(--crit); background: var(--red-t); opacity: 1; }
+.p1-arr { position: relative; color: var(--muted); font-size: .78rem; font-weight: 700; align-self: stretch; }
+.p1-arr.down { height: 30px; }
+.p1-arr.down::before { content: ''; position: absolute; left: calc(50% - 1px); top: 0; bottom: 5px; width: 2px; background: #c9c8c1; }
+.p1-arr.down::after { content: ''; position: absolute; left: calc(50% - 5px); bottom: 0; border: 5px solid transparent; border-top: 6px solid #c9c8c1; border-bottom: 0; }
+.p1-arr.down span { position: absolute; left: calc(50% + 8px); top: 6px; }
+.p1-arr.right { min-height: 40px; }
+.p1-arr.right::before { content: ''; position: absolute; top: 50%; left: 4px; right: 8px; height: 2px; margin-top: -1px; background: #c9c8c1; }
+.p1-arr.right::after { content: ''; position: absolute; top: calc(50% - 5px); right: 2px; border: 5px solid transparent; border-left: 6px solid #c9c8c1; border-right: 0; }
+.p1-arr.right span { position: absolute; left: 0; right: 0; text-align: center; top: calc(50% - 1.35rem); }
+.p1-arr.on { color: var(--navy); }
+.p1-arr.on::before { background: var(--navy); }
+.p1-arr.down.on::after { border-top-color: var(--navy); }
+.p1-arr.right.on::after { border-left-color: var(--navy); }
+
+/* Process diagrams (STP workflow, surety bond lifecycle) */
+.p1-flow { display: grid; gap: .6rem; align-items: stretch; }
+.p1-node { background: #fff; border: 1px solid var(--hair); border-top: 3px solid var(--w4); padding: .6rem .75rem; min-width: 0; }
+.p1-node.on { border-top-color: var(--navy); }
+.p1-node h4 { margin: 0 0 .15rem; font-size: .9rem; color: var(--navy); }
+.p1-node p { margin: 0; font-size: .82rem; color: var(--ink-2); }
+.p1-node .p1-node-value { font-family: var(--serif); font-size: 1.35rem; color: var(--navy); line-height: 1.2; }
+.p1-arrow { align-self: center; justify-self: center; color: var(--muted); font-size: 1.1rem; }
+
+/* Surety bond lifecycle: four stages side by side, stacked when narrow */
+.p1-cq { container-type: inline-size; }
+.p1-flow-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.p1-flow-cell { display: grid; grid-template-columns: minmax(0, 1fr) 1.8rem; align-items: stretch; }
+.p1-flow-cell:last-child { grid-template-columns: minmax(0, 1fr); }
+.p1-flow-cell .p1-node p + p { margin-top: .25rem; }
+@container (max-width: 640px) {
+  .p1-flow-4 { grid-template-columns: minmax(0, 1fr); }
+  .p1-flow-cell { grid-template-columns: minmax(0, 1fr); }
+  .p1-flow-cell .p1-arrow { transform: rotate(90deg); margin: .2rem 0; }
+}

@@ -1,0 +1,107 @@
+[
+  {
+    "nr": 1,
+    "abschnitt": "Einleitung",
+    "tracker": "Titel",
+    "titel": "Enterprise Risk Platform – Technische Perspektive: Architektur, Plattform und Migrationsmechanik",
+    "bild": "slide-01.png"
+  },
+  {
+    "nr": 2,
+    "abschnitt": "Einleitung",
+    "tracker": "Executive Summary",
+    "titel": "Die technische Schuld liegt in der Änderungsfähigkeit, nicht im Betrieb – das Zielbild läuft bereits als Demonstrator mit 26 Containern",
+    "bild": "slide-02.png"
+  },
+  {
+    "nr": 3,
+    "abschnitt": "Architektur",
+    "tracker": "Ist-Architektur · technische Schuld",
+    "titel": "Legacy-Module sind in Test & DevOps zu 85 % rot, Container-Module zu < 1 % – die Schuld steckt in Pipeline, Tests und Code",
+    "bild": "slide-03.png"
+  },
+  {
+    "nr": 4,
+    "abschnitt": "Architektur",
+    "tracker": "Zielarchitektur",
+    "titel": "Ein Produkt = ein Container, eine Datenbank, eine Oberfläche – das Gateway entscheidet je Produkt, wer antwortet",
+    "bild": "slide-04.png"
+  },
+  {
+    "nr": 5,
+    "abschnitt": "Architektur",
+    "tracker": "Migrationsmechanik",
+    "titel": "Strangler-Fig ohne Big Bang: Das Gateway schaltet je Produkt zwischen Container und Monolith um – ohne Neustart, jederzeit umkehrbar",
+    "bild": "slide-05.png"
+  },
+  {
+    "nr": 6,
+    "abschnitt": "Architektur",
+    "tracker": "Daten · Isolation",
+    "titel": "Database per Service: 10 Datenbanken in 10 internen Netzen – fällt eine aus, ist nur ihr Produkt betroffen",
+    "bild": "slide-06.png"
+  },
+  {
+    "nr": 7,
+    "abschnitt": "Engineering",
+    "tracker": "Engineering-Kennzahlen",
+    "titel": "Die DORA-Kennzahlen trennen Legacy und Container um Faktoren – 3,5× häufigere Deploys, 95 % weniger fehlgeschlagene Änderungen",
+    "bild": "slide-07.png"
+  },
+  {
+    "nr": 8,
+    "abschnitt": "Engineering",
+    "tracker": "Pipeline · Qualitäts-Gates",
+    "titel": "Qualität wird in der Pipeline entschieden: Jedes Gate ist ein KPI aus dem Katalog – nicht eine Abnahme am Ende",
+    "bild": "slide-08.png"
+  },
+  {
+    "nr": 9,
+    "abschnitt": "Engineering",
+    "tracker": "Betrieb · Observability",
+    "titel": "Betrieb ist ab Tag 1 messbar: Health-Checks und Metriken je Prozess – der komplette Stack braucht rund 2,7 GB Arbeitsspeicher",
+    "bild": "slide-09.png"
+  },
+  {
+    "nr": 10,
+    "abschnitt": "Sicherheit und Technologie",
+    "tracker": "Security · Compliance",
+    "titel": "Compliance wird technisches Backlog: 6 offene Audit-Feststellungen sind konkrete Tickets – Umsetzungsgrad 67 %, 4 Pflichten überfällig",
+    "bild": "slide-10.png"
+  },
+  {
+    "nr": 11,
+    "abschnitt": "Sicherheit und Technologie",
+    "tracker": "Technologie-Radar · Java-Pfad",
+    "titel": "Java 21 bis 08/2028, Java 25 im Blick: 15 Technologien sind gesetzt, 8 in Erprobung, 6 laufen aus",
+    "bild": "slide-11.png"
+  },
+  {
+    "nr": 12,
+    "abschnitt": "Umsetzung",
+    "tracker": "Risiken · Gegenmaßnahmen",
+    "titel": "Die größten technischen Risiken liegen in Doppelbetrieb, Datenmigration und Integrationsschicht – jedes hat einen Frühindikator",
+    "bild": "slide-12.png"
+  },
+  {
+    "nr": 13,
+    "abschnitt": "Umsetzung",
+    "tracker": "Die ersten 90 Tage",
+    "titel": "Die ersten 90 Tage technisch: Inventar, Pilot-Plattform, erster Produktivgang – mit Vorher-/Nachher-Messung",
+    "bild": "slide-13.png"
+  },
+  {
+    "nr": 14,
+    "abschnitt": "Umsetzung",
+    "tracker": "Entscheidungsbedarf",
+    "titel": "Vier Entscheidungen der technischen Leitung machen den Pilot startklar – ergänzend zu den drei Entscheidungen der Geschäftsführung",
+    "bild": "slide-14.png"
+  },
+  {
+    "nr": 15,
+    "abschnitt": "Anhang",
+    "tracker": "Anhang",
+    "titel": "So ist der Demonstrator gebaut – reproduzierbar aus einem Repository",
+    "bild": "slide-15.png"
+  }
+]

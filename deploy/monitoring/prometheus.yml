@@ -1,0 +1,22 @@
+# Prometheus: collects the operational metrics of all processes every 5 s (Spring Boot Actuator, port 8081).
+# Targets whose containers are not running right now (e.g. the product services in the as-is state) appear as "down".
+global:
+  scrape_interval: 5s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: risk-platform
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets:
+          - backend:8081
+          - trade-credit:8081
+          - pos-credit:8081
+          - loan-origination:8081
+          - credit-underwriting:8081
+          - surety-bonds:8081
+          - integration-hub:8081
+          - statement-analytics:8081
+          - partner-compliance:8081
+          - default-scoring:8081
+          - syndicate-desk:8081

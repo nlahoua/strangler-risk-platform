@@ -1,0 +1,16 @@
+{
+  "slug": "partner-compliance",
+  "id": "P08",
+  "name": "Partner Screening",
+  "segment": "SaaS",
+  "aufgabe": "Partner Screening & Compliance: Compliance, KYC, Sanktionslisten- und PEP-Screening, Lieferkettensorgfaltspflichten (LkSG).",
+  "nutzen": "Haftungsschutz und Gesetzeskonformität durch automatisierte Überwachung.",
+  "zielkunden": "Compliance und KYC",
+  "apiBase": "/api/partner-compliance",
+  "app": {
+    "subtitle": "Partner-Screening und LkSG",
+    "listLabel": "Geschäftspartner",
+    "functionLabel": "Partner prüfen",
+    "port": 8108
+  }
+}

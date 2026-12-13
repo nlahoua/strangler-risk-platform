@@ -1,0 +1,108 @@
+/* Frame of the standalone product apps (ADR-0005). Same design system as the dashboard (styles.css), with its own
+   layout classes: navy header instead of a sidebar, navigation as tabs, centered content. */
+
+.app { min-height: 100vh; display: flex; flex-direction: column; background: var(--page); }
+
+/* ---------- Header ---------- */
+.app-header { background: var(--navy); color: #fff; }
+.app-header-inner, .app-nav-inner, .app-footer-inner {
+  max-width: 1240px; margin: 0 auto; padding-left: 2rem; padding-right: 2rem;
+}
+.app-header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding-top: 1rem; padding-bottom: 1rem; }
+.app-brand { min-width: 0; }
+.app-name { margin: 0; font-family: var(--serif); font-size: 1.55rem; line-height: 1.2; }
+.app-subtitle { display: inline-block; margin-left: .75rem; font-family: var(--sans); font-size: .95rem; color: var(--on-navy); }
+.app-segment { margin: .2rem 0 0; color: var(--blue-light); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+
+.app-badge { margin: 0; display: flex; align-items: center; gap: .5rem; font-size: .88rem; color: var(--on-navy); }
+.app-badge code { background: var(--navy-2); color: #fff; }
+.app-dot { width: .7rem; height: .7rem; flex: none; border-radius: 50%; background: var(--total); box-shadow: 0 0 0 2px var(--navy-2); }
+.app-badge.is-ok .app-dot { background: var(--good); }
+.app-badge.is-warn .app-dot { background: var(--warn); }
+.app-badge.is-bad .app-dot { background: var(--crit); }
+
+/* ---------- Navigation ---------- */
+.app-nav { background: #fff; border-bottom: 1px solid var(--hair); position: sticky; top: 0; z-index: 5; }
+.app-nav-inner { display: flex; flex-wrap: wrap; gap: 0 .25rem; }
+.app-nav a {
+  display: block; padding: .8rem .9rem .7rem; color: var(--ink-2); text-decoration: none; font-size: .95rem;
+  border-bottom: 3px solid transparent;
+}
+.app-nav a:hover { color: var(--navy); background: var(--tint); }
+.app-nav a.active { color: var(--navy); font-weight: 700; border-bottom-color: var(--blue); }
+.app-nav a.app-nav-ops { margin-left: auto; }
+.app-nav a:focus-visible { outline-offset: -2px; }
+
+/* ---------- Content ---------- */
+.app-main.page { flex: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: 2rem 2rem 3rem; }
+.app-screen > h1 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: .4rem; }
+.app-screen > .lead { margin: 0 0 1.5rem; font-size: 1rem; }
+
+/* Work list */
+.app-list-tools { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: 0 1.25rem; align-items: end; margin-bottom: .75rem; }
+.app-list-tools .field { margin-bottom: .5rem; }
+.app-list-count { margin: 0 0 .85rem; font-size: .9rem; color: var(--ink-2); white-space: nowrap; }
+.app-pick { white-space: nowrap; }
+
+/* Operations */
+.app-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: .9rem 1.5rem; margin: .75rem 0 .5rem; }
+.app-fact { min-width: 0; }
+.app-fact dt { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: .2rem; }
+.app-fact dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.app-fact dd small { display: block; color: var(--ink-2); margin-top: .2rem; }
+.app-wrap { overflow-wrap: anywhere; }
+.app-endpoints { list-style: none; margin: .5rem 0; padding: 0; display: grid; gap: .55rem; }
+.app-endpoints li { display: flex; flex-direction: column; }
+.app-endpoints a { font-family: var(--mono); font-size: .85rem; overflow-wrap: anywhere; }
+.app-endpoints span { font-size: .85rem; color: var(--ink-2); }
+.app-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1rem 1.5rem; }
+.app-steps .hint { margin-top: .4rem; }
+
+/* ---------- Footer ---------- */
+.app-footer { background: var(--tint); border-top: 1px solid var(--hair); }
+.app-footer-inner { padding-top: 1rem; padding-bottom: 1.25rem; }
+.app-footer .disclaimer { max-width: none; background: #fff; margin: 0; }
+.app-back { margin: .75rem 0 0; font-size: .9rem; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 860px) {
+  .app-header-inner, .app-nav-inner, .app-footer-inner { padding-left: 1rem; padding-right: 1rem; }
+  .app-main.page { padding: 1.25rem 1rem 2rem; }
+  .app-subtitle { display: block; margin: .15rem 0 0; }
+  .app-badge-sub { display: none; }
+  .app-list-tools { grid-template-columns: minmax(0, 1fr); }
+  .app-list-count { white-space: normal; }
+}
+@media (max-width: 640px) {
+  .app-nav-inner { flex-wrap: nowrap; overflow-x: auto; gap: 0; }
+  .app-nav a { padding: .7rem .65rem .6rem; font-size: .9rem; white-space: nowrap; }
+  .app-nav a.app-nav-ops { margin-left: 0; }
+}
+
+/* Wrap the commands on the "Betrieb" screen instead of cutting them off */
+.app-steps .code-block pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Live activity (ADR-0006) */
+.app-feed-list { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .35rem; }
+.app-feed-list li { display: grid; grid-template-columns: auto auto 1fr; gap: .6rem; align-items: baseline; font-size: .9rem;
+  padding: .3rem 0; border-bottom: 1px solid var(--hair); }
+.app-feed-list time { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .82rem; }
+.app-feed-list li span:last-child { min-width: 0; overflow-wrap: anywhere; }
+
+/* Chain browser → gateway → container → database */
+.app-chain { list-style: none; margin: .75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 0; align-items: stretch; }
+.app-chain li { position: relative; flex: 1 1 10rem; min-width: 0; background: #fff; border: 1px solid var(--hair);
+  border-left: 4px solid var(--total); padding: .55rem .75rem; margin-right: 1.4rem; display: flex; flex-direction: column; }
+.app-chain li.is-own { border-left-color: var(--container); }
+.app-chain li strong { color: var(--navy); overflow-wrap: anywhere; }
+.app-chain li span { font-size: .82rem; color: var(--ink-2); overflow-wrap: anywhere; }
+.app-chain li:not(:last-child)::after { content: "→"; position: absolute; right: -1.15rem; top: 50%; transform: translateY(-50%);
+  color: var(--muted); font-size: 1rem; }
+@media (max-width: 640px) {
+  .app-feed-list li { grid-template-columns: auto 1fr; }
+  .app-feed-list li span:last-child { grid-column: 1 / -1; }
+  .app-feed-list li .badge { justify-self: start; }
+  .app-chain { flex-direction: column; }
+  .app-chain li { flex: none; margin-right: 0; margin-bottom: 1.1rem; }
+  .app-chain li:not(:last-child)::after { content: "↓"; right: auto; left: 1rem; top: auto; bottom: -1.15rem; transform: none; }
+}

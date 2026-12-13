@@ -1,0 +1,16 @@
+{
+  "slug": "syndicate-desk",
+  "id": "P10",
+  "name": "Multi-Insurer Desk",
+  "segment": "Kooperation",
+  "aufgabe": "Syndicate Trade Credit Desk: zentrale Steuerung der Warenkreditversicherung über mehrere Versicherer.",
+  "nutzen": "Multi-Versicherer-Steuerung über ein Portal.",
+  "zielkunden": "Unternehmen mit Warenkreditversicherung über den Konsortialmakler",
+  "apiBase": "/api/syndicate-desk",
+  "app": {
+    "subtitle": "Multi-Versicherer-Steuerung",
+    "listLabel": "Kunden",
+    "functionLabel": "Limit verteilen",
+    "port": 8110
+  }
+}

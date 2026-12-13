@@ -1,0 +1,14 @@
+{
+  "name": "risk-platform-decks",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Erzeugt die Management-Präsentation und die Technische Perspektive (PPTX) aus den Ergebnisdateien der Auswertung",
+  "scripts": {
+    "build": "node build_deck.js",
+    "build:tech": "node build_tech_deck.js",
+    "build:all": "node build_deck.js && node build_tech_deck.js"
+  },
+  "dependencies": {
+    "pptxgenjs": "^3.12.0"
+  }
+}

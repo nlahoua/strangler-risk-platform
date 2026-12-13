@@ -1,0 +1,82 @@
+# Direct access to the product apps (ADR-0005) - for the local demo only.
+#
+#   docker compose -f docker-compose.yml -f deploy/docker-compose.direct.yml --profile services up -d --wait
+#   → http://localhost:8101/ ... http://localhost:8110/ (table in README.md)
+#
+# Every product container then publishes its own port and can be used without the gateway and without the dashboard:
+#   docker compose stop frontend backend     → all apps stay reachable under their port
+#
+# Ports can only be published from a non-internal network; the containers therefore also join the network
+# "direct". Caution: this gives them internet access. The option enable_ip_masquerade=false is supposed to prevent
+# that, but does not work under Docker Desktop (Windows) - measured on 2026-11-16, see deploy/README.md. An internal
+# network (also gateway_mode_ipv4=isolated) does not allow published ports. Therefore use it only locally and briefly.
+# Bound to 127.0.0.1 by default (DIRECT_BIND). Do not use it on the live server - there, /apps/<product>/ applies
+# through the gateway with HTTPS.
+
+services:
+  trade-credit:
+    networks:
+      - backend
+      - direct
+    ports:
+      - "${DIRECT_BIND:-127.0.0.1}:${TRADE_CREDIT_PORT:-8101}:8080"
+  pos-credit:
+    networks:
+      - backend
+      - direct
+    ports:
+      - "${DIRECT_BIND:-127.0.0.1}:${POS_CREDIT_PORT:-8102}:8080"
+  loan-origination:
+    networks:
+      - backend
+      - direct
+    ports:
+      - "${DIRECT_BIND:-127.0.0.1}:${LOAN_ORIGINATION_PORT:-8103}:8080"
+  credit-underwriting:
+    networks:
+      - backend
+      - direct
+    ports:
+      - "${DIRECT_BIND:-127.0.0.1}:${CREDIT_UNDERWRITING_PORT:-8104}:8080"
+  surety-bonds:
+    networks:
+      - backend
+      - direct
+    ports:
+      - "${DIRECT_BIND:-127.0.0.1}:${SURETY_BONDS_PORT:-8105}:8080"
+  integration-hub:
+    networks:
+      - backend
+      - direct
+    ports:
+      - "${DIRECT_BIND:-127.0.0.1}:${INTEGRATION_HUB_PORT:-8106}:8080"
+  statement-analytics:
+    networks:
+      - backend
+      - direct
+    ports:
+      - "${DIRECT_BIND:-127.0.0.1}:${STATEMENT_ANALYTICS_PORT:-8107}:8080"
+  partner-compliance:
+    networks:
+      - backend
+      - direct
+    ports:
+      - "${DIRECT_BIND:-127.0.0.1}:${PARTNER_COMPLIANCE_PORT:-8108}:8080"
+  default-scoring:
+    networks:
+      - backend
+      - direct
+    ports:
+      - "${DIRECT_BIND:-127.0.0.1}:${DEFAULT_SCORING_PORT:-8109}:8080"
+  syndicate-desk:
+    networks:
+      - backend
+      - direct
+    ports:
+      - "${DIRECT_BIND:-127.0.0.1}:${SYNDICATE_DESK_PORT:-8110}:8080"
+
+networks:
+  direct:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"

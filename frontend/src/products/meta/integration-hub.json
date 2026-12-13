@@ -1,0 +1,16 @@
+{
+  "slug": "integration-hub",
+  "id": "P06",
+  "name": "Core Integration Hub",
+  "segment": "Integrationsschicht",
+  "aufgabe": "Core Integration Hub: verbindet Core Risk in Echtzeit mit Kunden-ERP (SAP), über 45 Auskunfteien und Kreditversicherern.",
+  "nutzen": "Single Point of Truth ohne Systembruch zwischen ERP, Auskunftei und Versicherer.",
+  "zielkunden": "Alle Plattform-Mandanten (ERP-Anbindung)",
+  "apiBase": "/api/integration-hub",
+  "app": {
+    "subtitle": "Integrations-Konsole",
+    "listLabel": "Konnektoren",
+    "functionLabel": "Nachricht transformieren",
+    "port": 8106
+  }
+}

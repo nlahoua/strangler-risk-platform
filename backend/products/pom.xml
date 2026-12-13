@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>io.riskplatform</groupId>
+        <artifactId>risk-platform</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>risk-products</artifactId>
+    <packaging>pom</packaging>
+    <name>risk-products</name>
+    <description>
+        Ein Modul je Produkt. Jedes Modul liefert zwei Artefakte: die Bibliothek für den Monolithen
+        (target/&lt;produkt&gt;.jar) und einen eigenständig lauffähigen Service (target/&lt;produkt&gt;-exec.jar).
+    </description>
+
+    <modules>
+        <module>trade-credit</module>
+        <module>pos-credit</module>
+        <module>loan-origination</module>
+        <module>credit-underwriting</module>
+        <module>surety-bonds</module>
+        <module>integration-hub</module>
+        <module>statement-analytics</module>
+        <module>partner-compliance</module>
+        <module>default-scoring</module>
+        <module>syndicate-desk</module>
+    </modules>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.riskplatform</groupId>
+            <artifactId>risk-common</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>${project.artifactId}</finalName>
+        <plugins>
+            <!-- In addition to the library JAR, build an executable service JAR (classifier "exec"). -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <classifier>exec</classifier>
+                    <mainClass>io.riskplatform.PlatformApplication</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

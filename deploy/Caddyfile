@@ -1,0 +1,15 @@
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy frontend:80
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	# Optional: protect access with a password (create the hash with:
+	#   docker run --rm caddy:2.8-alpine caddy hash-password --plaintext 'SECRET')
+	# basic_auth {
+	# 	demo <HASH>
+	# }
+}

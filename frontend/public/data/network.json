@@ -1,0 +1,1417 @@
+{
+  "project": "risk-platform",
+  "sources": [
+    "docker-compose.yml",
+    "deploy/docker-compose.direct.yml",
+    "frontend/nginx.conf",
+    "deploy/monitoring/prometheus.yml",
+    "deploy/monitoring/grafana/provisioning/datasources/prometheus.yml",
+    "deploy/monitoring/traffic.sh"
+  ],
+  "groups": [
+    {
+      "id": "gateway",
+      "label": "Zugang und Gateway",
+      "text": "Einziger Zugang von außen; liefert das Dashboard aus und leitet jede Anfrage weiter."
+    },
+    {
+      "id": "monolith",
+      "label": "Ist: modularer Monolith",
+      "text": "Alle zehn Produkte in einem Prozess; Rückfall für die API, solange ein Produkt-Container fehlt."
+    },
+    {
+      "id": "product",
+      "label": "Ziel: Produkt-Container",
+      "text": "Je Produkt ein Container mit REST-API, eigener App und Simulation (ADR-0005)."
+    },
+    {
+      "id": "database",
+      "label": "Daten: eine Datenbank je Produkt",
+      "text": "PostgreSQL je Produkt im eigenen Paar-Netz, ohne Port (ADR-0006)."
+    },
+    {
+      "id": "monitoring",
+      "label": "Betrieb und Monitoring",
+      "text": "Messwerte, Dashboards und synthetische Last (Profil „monitoring“)."
+    },
+    {
+      "id": "other",
+      "label": "Weitere Container",
+      "text": "Container ohne Gruppen-Label in docker-compose.yml."
+    }
+  ],
+  "containers": [
+    {
+      "service": "backend",
+      "name": "risk-platform-backend-1",
+      "title": "Modularer Monolith (Ist)",
+      "group": "monolith",
+      "family": null,
+      "product": null,
+      "hosting": null,
+      "image": "risk-platform/backend:latest",
+      "profiles": [],
+      "networks": [
+        "backend"
+      ],
+      "ports": [],
+      "memLimit": "512m",
+      "healthcheck": true
+    },
+    {
+      "service": "frontend",
+      "name": "risk-platform-frontend-1",
+      "title": "API-Gateway und Dashboard (Nginx)",
+      "group": "gateway",
+      "family": null,
+      "product": null,
+      "hosting": null,
+      "image": "risk-platform/frontend:latest",
+      "profiles": [],
+      "networks": [
+        "edge",
+        "backend"
+      ],
+      "ports": [
+        {
+          "host": "0.0.0.0:5173",
+          "container": 80
+        }
+      ],
+      "memLimit": "128m",
+      "healthcheck": true
+    },
+    {
+      "service": "trade-credit",
+      "name": "risk-platform-trade-credit-1",
+      "title": "Core Trade Credit",
+      "group": "product",
+      "family": "Core-Familie",
+      "product": "trade-credit",
+      "hosting": "on-premises",
+      "image": "risk-platform/trade-credit:latest",
+      "profiles": [
+        "services"
+      ],
+      "networks": [
+        "backend",
+        "db-trade-credit"
+      ],
+      "ports": [],
+      "memLimit": "320m",
+      "healthcheck": true
+    },
+    {
+      "service": "pos-credit",
+      "name": "risk-platform-pos-credit-1",
+      "title": "Core POS Credit",
+      "group": "product",
+      "family": "Core-Familie",
+      "product": "pos-credit",
+      "hosting": "on-premises",
+      "image": "risk-platform/pos-credit:latest",
+      "profiles": [
+        "services"
+      ],
+      "networks": [
+        "backend",
+        "db-pos-credit"
+      ],
+      "ports": [],
+      "memLimit": "320m",
+      "healthcheck": true
+    },
+    {
+      "service": "loan-origination",
+      "name": "risk-platform-loan-origination-1",
+      "title": "Core Loan Origination",
+      "group": "product",
+      "family": "Core-Familie",
+      "product": "loan-origination",
+      "hosting": "on-premises",
+      "image": "risk-platform/loan-origination:latest",
+      "profiles": [
+        "services"
+      ],
+      "networks": [
+        "backend",
+        "db-loan-origination"
+      ],
+      "ports": [],
+      "memLimit": "320m",
+      "healthcheck": true
+    },
+    {
+      "service": "credit-underwriting",
+      "name": "risk-platform-credit-underwriting-1",
+      "title": "Core Credit Underwriting",
+      "group": "product",
+      "family": "Core-Familie",
+      "product": "credit-underwriting",
+      "hosting": "cloud-hosting",
+      "image": "risk-platform/credit-underwriting:latest",
+      "profiles": [
+        "services"
+      ],
+      "networks": [
+        "backend",
+        "db-credit-underwriting"
+      ],
+      "ports": [],
+      "memLimit": "320m",
+      "healthcheck": true
+    },
+    {
+      "service": "surety-bonds",
+      "name": "risk-platform-surety-bonds-1",
+      "title": "Core Surety Bonds",
+      "group": "product",
+      "family": "Core-Familie",
+      "product": "surety-bonds",
+      "hosting": "on-premises",
+      "image": "risk-platform/surety-bonds:latest",
+      "profiles": [
+        "services"
+      ],
+      "networks": [
+        "backend",
+        "db-surety-bonds"
+      ],
+      "ports": [],
+      "memLimit": "320m",
+      "healthcheck": true
+    },
+    {
+      "service": "integration-hub",
+      "name": "risk-platform-integration-hub-1",
+      "title": "Core Integration Hub",
+      "group": "product",
+      "family": "Core-Familie",
+      "product": "integration-hub",
+      "hosting": "on-premises",
+      "image": "risk-platform/integration-hub:latest",
+      "profiles": [
+        "services"
+      ],
+      "networks": [
+        "backend",
+        "db-integration-hub"
+      ],
+      "ports": [],
+      "memLimit": "320m",
+      "healthcheck": true
+    },
+    {
+      "service": "statement-analytics",
+      "name": "risk-platform-statement-analytics-1",
+      "title": "Statement Analytics",
+      "group": "product",
+      "family": "SaaS, KI und Kooperation",
+      "product": "statement-analytics",
+      "hosting": "cloud-hosting",
+      "image": "risk-platform/statement-analytics:latest",
+      "profiles": [
+        "services"
+      ],
+      "networks": [
+        "backend",
+        "db-statement-analytics"
+      ],
+      "ports": [],
+      "memLimit": "320m",
+      "healthcheck": true
+    },
+    {
+      "service": "partner-compliance",
+      "name": "risk-platform-partner-compliance-1",
+      "title": "Partner Screening",
+      "group": "product",
+      "family": "SaaS, KI und Kooperation",
+      "product": "partner-compliance",
+      "hosting": "cloud-hosting",
+      "image": "risk-platform/partner-compliance:latest",
+      "profiles": [
+        "services"
+      ],
+      "networks": [
+        "backend",
+        "db-partner-compliance"
+      ],
+      "ports": [],
+      "memLimit": "320m",
+      "healthcheck": true
+    },
+    {
+      "service": "default-scoring",
+      "name": "risk-platform-default-scoring-1",
+      "title": "Default Risk AI",
+      "group": "product",
+      "family": "SaaS, KI und Kooperation",
+      "product": "default-scoring",
+      "hosting": "cloud-hosting",
+      "image": "risk-platform/default-scoring:latest",
+      "profiles": [
+        "services"
+      ],
+      "networks": [
+        "backend",
+        "db-default-scoring"
+      ],
+      "ports": [],
+      "memLimit": "320m",
+      "healthcheck": true
+    },
+    {
+      "service": "syndicate-desk",
+      "name": "risk-platform-syndicate-desk-1",
+      "title": "Multi-Insurer Desk",
+      "group": "product",
+      "family": "SaaS, KI und Kooperation",
+      "product": "syndicate-desk",
+      "hosting": "cloud-hosting",
+      "image": "risk-platform/syndicate-desk:latest",
+      "profiles": [
+        "services"
+      ],
+      "networks": [
+        "backend",
+        "db-syndicate-desk"
+      ],
+      "ports": [],
+      "memLimit": "320m",
+      "healthcheck": true
+    },
+    {
+      "service": "db-partner-compliance",
+      "name": "CloudHosting_partner-compliance-db",
+      "title": "Datenbank Partner Screening",
+      "group": "database",
+      "family": "SaaS, KI und Kooperation",
+      "product": "partner-compliance",
+      "hosting": "cloud-hosting",
+      "image": "risk-platform/db:latest",
+      "profiles": [
+        "services"
+      ],
+      "networks": [
+        "db-partner-compliance"
+      ],
+      "ports": [],
+      "memLimit": "128m",
+      "healthcheck": true
+    },
+    {
+      "service": "db-trade-credit",
+      "name": "OnPremises_trade-credit-db",
+      "title": "Datenbank Core Trade Credit",
+      "group": "database",
+      "family": "Core-Familie",
+      "product": "trade-credit",
+      "hosting": "on-premises",
+      "image": "risk-platform/db:latest",
+      "profiles": [
+        "services"
+      ],
+      "networks": [
+        "db-trade-credit"
+      ],
+      "ports": [],
+      "memLimit": "128m",
+      "healthcheck": true
+    },
+    {
+      "service": "db-pos-credit",
+      "name": "OnPremises_pos-credit-db",
+      "title": "Datenbank Core POS Credit",
+      "group": "database",
+      "family": "Core-Familie",
+      "product": "pos-credit",
+      "hosting": "on-premises",
+      "image": "risk-platform/db:latest",
+      "profiles": [
+        "services"
+      ],
+      "networks": [
+        "db-pos-credit"
+      ],
+      "ports": [],
+      "memLimit": "128m",
+      "healthcheck": true
+    },
+    {
+      "service": "db-loan-origination",
+      "name": "OnPremises_loan-origination-db",
+      "title": "Datenbank Core Loan Origination",
+      "group": "database",
+      "family": "Core-Familie",
+      "product": "loan-origination",
+      "hosting": "on-premises",
+      "image": "risk-platform/db:latest",
+      "profiles": [
+        "services"
+      ],
+      "networks": [
+        "db-loan-origination"
+      ],
+      "ports": [],
+      "memLimit": "128m",
+      "healthcheck": true
+    },
+    {
+      "service": "db-credit-underwriting",
+      "name": "CloudHosting_credit-underwriting-db",
+      "title": "Datenbank Core Credit Underwriting",
+      "group": "database",
+      "family": "Core-Familie",
+      "product": "credit-underwriting",
+      "hosting": "cloud-hosting",
+      "image": "risk-platform/db:latest",
+      "profiles": [
+        "services"
+      ],
+      "networks": [
+        "db-credit-underwriting"
+      ],
+      "ports": [],
+      "memLimit": "128m",
+      "healthcheck": true
+    },
+    {
+      "service": "db-surety-bonds",
+      "name": "OnPremises_surety-bonds-db",
+      "title": "Datenbank Core Surety Bonds",
+      "group": "database",
+      "family": "Core-Familie",
+      "product": "surety-bonds",
+      "hosting": "on-premises",
+      "image": "risk-platform/db:latest",
+      "profiles": [
+        "services"
+      ],
+      "networks": [
+        "db-surety-bonds"
+      ],
+      "ports": [],
+      "memLimit": "128m",
+      "healthcheck": true
+    },
+    {
+      "service": "db-integration-hub",
+      "name": "OnPremises_integration-hub-db",
+      "title": "Datenbank Core Integration Hub",
+      "group": "database",
+      "family": "Core-Familie",
+      "product": "integration-hub",
+      "hosting": "on-premises",
+      "image": "risk-platform/db:latest",
+      "profiles": [
+        "services"
+      ],
+      "networks": [
+        "db-integration-hub"
+      ],
+      "ports": [],
+      "memLimit": "128m",
+      "healthcheck": true
+    },
+    {
+      "service": "db-statement-analytics",
+      "name": "CloudHosting_statement-analytics-db",
+      "title": "Datenbank Statement Analytics",
+      "group": "database",
+      "family": "SaaS, KI und Kooperation",
+      "product": "statement-analytics",
+      "hosting": "cloud-hosting",
+      "image": "risk-platform/db:latest",
+      "profiles": [
+        "services"
+      ],
+      "networks": [
+        "db-statement-analytics"
+      ],
+      "ports": [],
+      "memLimit": "128m",
+      "healthcheck": true
+    },
+    {
+      "service": "db-default-scoring",
+      "name": "CloudHosting_default-scoring-db",
+      "title": "Datenbank Default Risk AI",
+      "group": "database",
+      "family": "SaaS, KI und Kooperation",
+      "product": "default-scoring",
+      "hosting": "cloud-hosting",
+      "image": "risk-platform/db:latest",
+      "profiles": [
+        "services"
+      ],
+      "networks": [
+        "db-default-scoring"
+      ],
+      "ports": [],
+      "memLimit": "128m",
+      "healthcheck": true
+    },
+    {
+      "service": "db-syndicate-desk",
+      "name": "CloudHosting_syndicate-desk-db",
+      "title": "Datenbank Multi-Insurer Desk",
+      "group": "database",
+      "family": "SaaS, KI und Kooperation",
+      "product": "syndicate-desk",
+      "hosting": "cloud-hosting",
+      "image": "risk-platform/db:latest",
+      "profiles": [
+        "services"
+      ],
+      "networks": [
+        "db-syndicate-desk"
+      ],
+      "ports": [],
+      "memLimit": "128m",
+      "healthcheck": true
+    },
+    {
+      "service": "prometheus",
+      "name": "risk-platform-prometheus-1",
+      "title": "Prometheus · Messwerte",
+      "group": "monitoring",
+      "family": null,
+      "product": null,
+      "hosting": null,
+      "image": "prom/prometheus:v3.5.0",
+      "profiles": [
+        "monitoring"
+      ],
+      "networks": [
+        "backend"
+      ],
+      "ports": [],
+      "memLimit": "256m",
+      "healthcheck": false
+    },
+    {
+      "service": "grafana",
+      "name": "risk-platform-grafana-1",
+      "title": "Grafana · Dashboards",
+      "group": "monitoring",
+      "family": null,
+      "product": null,
+      "hosting": null,
+      "image": "grafana/grafana:12.1.0",
+      "profiles": [
+        "monitoring"
+      ],
+      "networks": [
+        "backend"
+      ],
+      "ports": [],
+      "memLimit": "256m",
+      "healthcheck": false
+    },
+    {
+      "service": "traffic",
+      "name": "risk-platform-traffic-1",
+      "title": "Lastgenerator (synthetisch)",
+      "group": "monitoring",
+      "family": null,
+      "product": null,
+      "hosting": null,
+      "image": "alpine:3.22",
+      "profiles": [
+        "monitoring"
+      ],
+      "networks": [
+        "backend"
+      ],
+      "ports": [],
+      "memLimit": "32m",
+      "healthcheck": false
+    },
+    {
+      "service": "ki-auditor",
+      "name": "risk-platform-ki-auditor-1",
+      "title": "KI-Auditor · Telemetrie-Airlock",
+      "group": "monitoring",
+      "family": null,
+      "product": null,
+      "hosting": null,
+      "image": "risk-platform/ki-auditor:latest",
+      "profiles": [],
+      "networks": [
+        "backend",
+        "llm-egress"
+      ],
+      "ports": [],
+      "memLimit": "128m",
+      "healthcheck": true
+    }
+  ],
+  "networks": [
+    {
+      "name": "edge",
+      "dockerName": "risk-platform_edge",
+      "internal": false,
+      "kind": "edge",
+      "purpose": "Zugang von außen: Nur das Gateway hängt hier und veröffentlicht einen Port.",
+      "members": [
+        "frontend"
+      ],
+      "overlay": false
+    },
+    {
+      "name": "backend",
+      "dockerName": "risk-platform_backend",
+      "internal": true,
+      "kind": "backend",
+      "purpose": "Intern, ohne Internetzugang: Gateway, Monolith, Produkt-Container, Monitoring und KI-Auditor.",
+      "members": [
+        "backend",
+        "frontend",
+        "trade-credit",
+        "pos-credit",
+        "loan-origination",
+        "credit-underwriting",
+        "surety-bonds",
+        "integration-hub",
+        "statement-analytics",
+        "partner-compliance",
+        "default-scoring",
+        "syndicate-desk",
+        "prometheus",
+        "grafana",
+        "traffic",
+        "ki-auditor"
+      ],
+      "overlay": false
+    },
+    {
+      "name": "llm-egress",
+      "dockerName": "risk-platform_llm-egress",
+      "internal": false,
+      "kind": "other",
+      "purpose": "Ausgehendes HTTPS-Netz nur für den KI-Auditor (Telemetrie-Airlock zu Online-LLMs wie Claude, Gemini, ChatGPT), ohne veröffentlichten Port.",
+      "members": [
+        "ki-auditor"
+      ],
+      "overlay": false
+    },
+    {
+      "name": "db-syndicate-desk",
+      "dockerName": "risk-platform_db-syndicate-desk",
+      "internal": true,
+      "kind": "pair",
+      "purpose": "Paar-Netz: nur Multi-Insurer Desk und seine Datenbank (1:1, ADR-0006).",
+      "members": [
+        "syndicate-desk",
+        "db-syndicate-desk"
+      ],
+      "overlay": false
+    },
+    {
+      "name": "db-default-scoring",
+      "dockerName": "risk-platform_db-default-scoring",
+      "internal": true,
+      "kind": "pair",
+      "purpose": "Paar-Netz: nur Default Risk AI und seine Datenbank (1:1, ADR-0006).",
+      "members": [
+        "default-scoring",
+        "db-default-scoring"
+      ],
+      "overlay": false
+    },
+    {
+      "name": "db-statement-analytics",
+      "dockerName": "risk-platform_db-statement-analytics",
+      "internal": true,
+      "kind": "pair",
+      "purpose": "Paar-Netz: nur Statement Analytics und seine Datenbank (1:1, ADR-0006).",
+      "members": [
+        "statement-analytics",
+        "db-statement-analytics"
+      ],
+      "overlay": false
+    },
+    {
+      "name": "db-integration-hub",
+      "dockerName": "risk-platform_db-integration-hub",
+      "internal": true,
+      "kind": "pair",
+      "purpose": "Paar-Netz: nur Core Integration Hub und seine Datenbank (1:1, ADR-0006).",
+      "members": [
+        "integration-hub",
+        "db-integration-hub"
+      ],
+      "overlay": false
+    },
+    {
+      "name": "db-surety-bonds",
+      "dockerName": "risk-platform_db-surety-bonds",
+      "internal": true,
+      "kind": "pair",
+      "purpose": "Paar-Netz: nur Core Surety Bonds und seine Datenbank (1:1, ADR-0006).",
+      "members": [
+        "surety-bonds",
+        "db-surety-bonds"
+      ],
+      "overlay": false
+    },
+    {
+      "name": "db-credit-underwriting",
+      "dockerName": "risk-platform_db-credit-underwriting",
+      "internal": true,
+      "kind": "pair",
+      "purpose": "Paar-Netz: nur Core Credit Underwriting und seine Datenbank (1:1, ADR-0006).",
+      "members": [
+        "credit-underwriting",
+        "db-credit-underwriting"
+      ],
+      "overlay": false
+    },
+    {
+      "name": "db-loan-origination",
+      "dockerName": "risk-platform_db-loan-origination",
+      "internal": true,
+      "kind": "pair",
+      "purpose": "Paar-Netz: nur Core Loan Origination und seine Datenbank (1:1, ADR-0006).",
+      "members": [
+        "loan-origination",
+        "db-loan-origination"
+      ],
+      "overlay": false
+    },
+    {
+      "name": "db-pos-credit",
+      "dockerName": "risk-platform_db-pos-credit",
+      "internal": true,
+      "kind": "pair",
+      "purpose": "Paar-Netz: nur Core POS Credit und seine Datenbank (1:1, ADR-0006).",
+      "members": [
+        "pos-credit",
+        "db-pos-credit"
+      ],
+      "overlay": false
+    },
+    {
+      "name": "db-trade-credit",
+      "dockerName": "risk-platform_db-trade-credit",
+      "internal": true,
+      "kind": "pair",
+      "purpose": "Paar-Netz: nur Core Trade Credit und seine Datenbank (1:1, ADR-0006).",
+      "members": [
+        "trade-credit",
+        "db-trade-credit"
+      ],
+      "overlay": false
+    },
+    {
+      "name": "db-partner-compliance",
+      "dockerName": "risk-platform_db-partner-compliance",
+      "internal": true,
+      "kind": "pair",
+      "purpose": "Paar-Netz: nur Partner Screening und seine Datenbank (1:1, ADR-0006).",
+      "members": [
+        "partner-compliance",
+        "db-partner-compliance"
+      ],
+      "overlay": false
+    },
+    {
+      "name": "direct",
+      "dockerName": "risk-platform_direct",
+      "internal": false,
+      "kind": "overlay",
+      "purpose": "Nur mit dem Overlay deploy/docker-compose.direct.yml (lokale Vorführung): Direktzugriff auf die Apps über eigene Ports; die Produkt-Container haben damit Internetzugang.",
+      "members": [
+        "trade-credit",
+        "pos-credit",
+        "loan-origination",
+        "credit-underwriting",
+        "surety-bonds",
+        "integration-hub",
+        "statement-analytics",
+        "partner-compliance",
+        "default-scoring",
+        "syndicate-desk"
+      ],
+      "overlay": true
+    }
+  ],
+  "links": [
+    {
+      "from": "host",
+      "to": "frontend",
+      "kind": "access",
+      "port": 80,
+      "protocol": "HTTP",
+      "routes": [
+        "Port 0.0.0.0:5173 → 80"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "frontend",
+      "to": "trade-credit",
+      "kind": "http",
+      "port": 8080,
+      "protocol": "HTTP",
+      "routes": [
+        "/api/trade-credit/ – REST-API",
+        "/apps/trade-credit/ – eigenständige App"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "frontend",
+      "to": "backend",
+      "kind": "http",
+      "port": 8080,
+      "protocol": "HTTP",
+      "routes": [
+        "/api/trade-credit/ – REST-API (Rückfall, solange der Container fehlt)",
+        "/api/pos-credit/ – REST-API (Rückfall, solange der Container fehlt)",
+        "/api/loan-origination/ – REST-API (Rückfall, solange der Container fehlt)",
+        "/api/credit-underwriting/ – REST-API (Rückfall, solange der Container fehlt)",
+        "/api/surety-bonds/ – REST-API (Rückfall, solange der Container fehlt)",
+        "/api/integration-hub/ – REST-API (Rückfall, solange der Container fehlt)",
+        "/api/statement-analytics/ – REST-API (Rückfall, solange der Container fehlt)",
+        "/api/partner-compliance/ – REST-API (Rückfall, solange der Container fehlt)",
+        "/api/default-scoring/ – REST-API (Rückfall, solange der Container fehlt)",
+        "/api/syndicate-desk/ – REST-API (Rückfall, solange der Container fehlt)",
+        "/api/… übrige Pfade (z. B. /api/platform/info)"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "frontend",
+      "to": "pos-credit",
+      "kind": "http",
+      "port": 8080,
+      "protocol": "HTTP",
+      "routes": [
+        "/api/pos-credit/ – REST-API",
+        "/apps/pos-credit/ – eigenständige App"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "frontend",
+      "to": "loan-origination",
+      "kind": "http",
+      "port": 8080,
+      "protocol": "HTTP",
+      "routes": [
+        "/api/loan-origination/ – REST-API",
+        "/apps/loan-origination/ – eigenständige App"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "frontend",
+      "to": "credit-underwriting",
+      "kind": "http",
+      "port": 8080,
+      "protocol": "HTTP",
+      "routes": [
+        "/api/credit-underwriting/ – REST-API",
+        "/apps/credit-underwriting/ – eigenständige App"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "frontend",
+      "to": "surety-bonds",
+      "kind": "http",
+      "port": 8080,
+      "protocol": "HTTP",
+      "routes": [
+        "/api/surety-bonds/ – REST-API",
+        "/apps/surety-bonds/ – eigenständige App"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "frontend",
+      "to": "integration-hub",
+      "kind": "http",
+      "port": 8080,
+      "protocol": "HTTP",
+      "routes": [
+        "/api/integration-hub/ – REST-API",
+        "/apps/integration-hub/ – eigenständige App"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "frontend",
+      "to": "statement-analytics",
+      "kind": "http",
+      "port": 8080,
+      "protocol": "HTTP",
+      "routes": [
+        "/api/statement-analytics/ – REST-API",
+        "/apps/statement-analytics/ – eigenständige App"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "frontend",
+      "to": "partner-compliance",
+      "kind": "http",
+      "port": 8080,
+      "protocol": "HTTP",
+      "routes": [
+        "/api/partner-compliance/ – REST-API",
+        "/apps/partner-compliance/ – eigenständige App"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "frontend",
+      "to": "default-scoring",
+      "kind": "http",
+      "port": 8080,
+      "protocol": "HTTP",
+      "routes": [
+        "/api/default-scoring/ – REST-API",
+        "/apps/default-scoring/ – eigenständige App"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "frontend",
+      "to": "syndicate-desk",
+      "kind": "http",
+      "port": 8080,
+      "protocol": "HTTP",
+      "routes": [
+        "/api/syndicate-desk/ – REST-API",
+        "/apps/syndicate-desk/ – eigenständige App"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "frontend",
+      "to": "grafana",
+      "kind": "http",
+      "port": 3000,
+      "protocol": "HTTP",
+      "routes": [
+        "/grafana/ – Dashboards (nur lesend)"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "frontend",
+      "to": "prometheus",
+      "kind": "http",
+      "port": 9090,
+      "protocol": "HTTP",
+      "routes": [
+        "/prometheus/api/v1/query – feste Abfragen, nur GET"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "frontend",
+      "to": "ki-auditor",
+      "kind": "http",
+      "port": 8090,
+      "protocol": "HTTP",
+      "routes": [
+        "/ki-auditor/ – KI-Auditor (Telemetrie-Airlock, nur Metadaten)"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "trade-credit",
+      "to": "db-trade-credit",
+      "kind": "sql",
+      "port": 5432,
+      "protocol": "PostgreSQL",
+      "routes": [
+        "Datenbank „trade_credit“, Rolle „app“"
+      ],
+      "fallback": false,
+      "tls": false
+    },
+    {
+      "from": "pos-credit",
+      "to": "db-pos-credit",
+      "kind": "sql",
+      "port": 5432,
+      "protocol": "PostgreSQL",
+      "routes": [
+        "Datenbank „pos_credit“, Rolle „app“"
+      ],
+      "fallback": false,
+      "tls": false
+    },
+    {
+      "from": "loan-origination",
+      "to": "db-loan-origination",
+      "kind": "sql",
+      "port": 5432,
+      "protocol": "PostgreSQL",
+      "routes": [
+        "Datenbank „loan_origination“, Rolle „app“"
+      ],
+      "fallback": false,
+      "tls": false
+    },
+    {
+      "from": "credit-underwriting",
+      "to": "db-credit-underwriting",
+      "kind": "sql",
+      "port": 5432,
+      "protocol": "PostgreSQL über TLS",
+      "routes": [
+        "Datenbank „credit_underwriting“, Rolle „app“"
+      ],
+      "fallback": false,
+      "tls": true
+    },
+    {
+      "from": "surety-bonds",
+      "to": "db-surety-bonds",
+      "kind": "sql",
+      "port": 5432,
+      "protocol": "PostgreSQL",
+      "routes": [
+        "Datenbank „surety_bonds“, Rolle „app“"
+      ],
+      "fallback": false,
+      "tls": false
+    },
+    {
+      "from": "integration-hub",
+      "to": "db-integration-hub",
+      "kind": "sql",
+      "port": 5432,
+      "protocol": "PostgreSQL",
+      "routes": [
+        "Datenbank „integration_hub“, Rolle „app“"
+      ],
+      "fallback": false,
+      "tls": false
+    },
+    {
+      "from": "statement-analytics",
+      "to": "db-statement-analytics",
+      "kind": "sql",
+      "port": 5432,
+      "protocol": "PostgreSQL über TLS",
+      "routes": [
+        "Datenbank „statement_analytics“, Rolle „app“"
+      ],
+      "fallback": false,
+      "tls": true
+    },
+    {
+      "from": "partner-compliance",
+      "to": "db-partner-compliance",
+      "kind": "sql",
+      "port": 5432,
+      "protocol": "PostgreSQL über TLS",
+      "routes": [
+        "Datenbank „partner_compliance“, Rolle „app“"
+      ],
+      "fallback": false,
+      "tls": true
+    },
+    {
+      "from": "default-scoring",
+      "to": "db-default-scoring",
+      "kind": "sql",
+      "port": 5432,
+      "protocol": "PostgreSQL über TLS",
+      "routes": [
+        "Datenbank „default_scoring“, Rolle „app“"
+      ],
+      "fallback": false,
+      "tls": true
+    },
+    {
+      "from": "syndicate-desk",
+      "to": "db-syndicate-desk",
+      "kind": "sql",
+      "port": 5432,
+      "protocol": "PostgreSQL über TLS",
+      "routes": [
+        "Datenbank „syndicate_desk“, Rolle „app“"
+      ],
+      "fallback": false,
+      "tls": true
+    },
+    {
+      "from": "prometheus",
+      "to": "backend",
+      "kind": "metrics",
+      "port": 8081,
+      "protocol": "HTTP",
+      "routes": [
+        "/actuator/prometheus alle 5s"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "prometheus",
+      "to": "trade-credit",
+      "kind": "metrics",
+      "port": 8081,
+      "protocol": "HTTP",
+      "routes": [
+        "/actuator/prometheus alle 5s"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "prometheus",
+      "to": "pos-credit",
+      "kind": "metrics",
+      "port": 8081,
+      "protocol": "HTTP",
+      "routes": [
+        "/actuator/prometheus alle 5s"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "prometheus",
+      "to": "loan-origination",
+      "kind": "metrics",
+      "port": 8081,
+      "protocol": "HTTP",
+      "routes": [
+        "/actuator/prometheus alle 5s"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "prometheus",
+      "to": "credit-underwriting",
+      "kind": "metrics",
+      "port": 8081,
+      "protocol": "HTTP",
+      "routes": [
+        "/actuator/prometheus alle 5s"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "prometheus",
+      "to": "surety-bonds",
+      "kind": "metrics",
+      "port": 8081,
+      "protocol": "HTTP",
+      "routes": [
+        "/actuator/prometheus alle 5s"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "prometheus",
+      "to": "integration-hub",
+      "kind": "metrics",
+      "port": 8081,
+      "protocol": "HTTP",
+      "routes": [
+        "/actuator/prometheus alle 5s"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "prometheus",
+      "to": "statement-analytics",
+      "kind": "metrics",
+      "port": 8081,
+      "protocol": "HTTP",
+      "routes": [
+        "/actuator/prometheus alle 5s"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "prometheus",
+      "to": "partner-compliance",
+      "kind": "metrics",
+      "port": 8081,
+      "protocol": "HTTP",
+      "routes": [
+        "/actuator/prometheus alle 5s"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "prometheus",
+      "to": "default-scoring",
+      "kind": "metrics",
+      "port": 8081,
+      "protocol": "HTTP",
+      "routes": [
+        "/actuator/prometheus alle 5s"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "prometheus",
+      "to": "syndicate-desk",
+      "kind": "metrics",
+      "port": 8081,
+      "protocol": "HTTP",
+      "routes": [
+        "/actuator/prometheus alle 5s"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "grafana",
+      "to": "prometheus",
+      "kind": "datasource",
+      "port": 9090,
+      "protocol": "HTTP",
+      "routes": [
+        "Datenquelle „Prometheus“"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "traffic",
+      "to": "frontend",
+      "kind": "load",
+      "port": 80,
+      "protocol": "HTTP",
+      "routes": [
+        "synthetische Anfragen an /api/…, rund 5 je Sekunde"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "ki-auditor",
+      "to": "backend",
+      "kind": "audit",
+      "port": 8080,
+      "protocol": "HTTP",
+      "routes": [
+        "/api/platform/info – nur Laufzeit- und Prozess-Metadaten (Airlock)"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "ki-auditor",
+      "to": "credit-underwriting",
+      "kind": "audit",
+      "port": 8080,
+      "protocol": "HTTP",
+      "routes": [
+        "/api/credit-underwriting/service-info – nur Prozess-, TLS- und DB-Status (0 Fachdaten)"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "ki-auditor",
+      "to": "default-scoring",
+      "kind": "audit",
+      "port": 8080,
+      "protocol": "HTTP",
+      "routes": [
+        "/api/default-scoring/service-info – nur Prozess-, TLS- und DB-Status (0 Fachdaten)"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "ki-auditor",
+      "to": "integration-hub",
+      "kind": "audit",
+      "port": 8080,
+      "protocol": "HTTP",
+      "routes": [
+        "/api/integration-hub/service-info – nur Prozess-, TLS- und DB-Status (0 Fachdaten)"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "ki-auditor",
+      "to": "loan-origination",
+      "kind": "audit",
+      "port": 8080,
+      "protocol": "HTTP",
+      "routes": [
+        "/api/loan-origination/service-info – nur Prozess-, TLS- und DB-Status (0 Fachdaten)"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "ki-auditor",
+      "to": "partner-compliance",
+      "kind": "audit",
+      "port": 8080,
+      "protocol": "HTTP",
+      "routes": [
+        "/api/partner-compliance/service-info – nur Prozess-, TLS- und DB-Status (0 Fachdaten)"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "ki-auditor",
+      "to": "pos-credit",
+      "kind": "audit",
+      "port": 8080,
+      "protocol": "HTTP",
+      "routes": [
+        "/api/pos-credit/service-info – nur Prozess-, TLS- und DB-Status (0 Fachdaten)"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "ki-auditor",
+      "to": "statement-analytics",
+      "kind": "audit",
+      "port": 8080,
+      "protocol": "HTTP",
+      "routes": [
+        "/api/statement-analytics/service-info – nur Prozess-, TLS- und DB-Status (0 Fachdaten)"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "ki-auditor",
+      "to": "surety-bonds",
+      "kind": "audit",
+      "port": 8080,
+      "protocol": "HTTP",
+      "routes": [
+        "/api/surety-bonds/service-info – nur Prozess-, TLS- und DB-Status (0 Fachdaten)"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "ki-auditor",
+      "to": "syndicate-desk",
+      "kind": "audit",
+      "port": 8080,
+      "protocol": "HTTP",
+      "routes": [
+        "/api/syndicate-desk/service-info – nur Prozess-, TLS- und DB-Status (0 Fachdaten)"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "ki-auditor",
+      "to": "trade-credit",
+      "kind": "audit",
+      "port": 8080,
+      "protocol": "HTTP",
+      "routes": [
+        "/api/trade-credit/service-info – nur Prozess-, TLS- und DB-Status (0 Fachdaten)"
+      ],
+      "fallback": false,
+      "tls": null
+    },
+    {
+      "from": "ki-auditor",
+      "to": "prometheus",
+      "kind": "audit",
+      "port": 9090,
+      "protocol": "HTTP",
+      "routes": [
+        "/api/v1/query – nur Messziele (up) und Fehlerraten"
+      ],
+      "fallback": false,
+      "tls": null
+    }
+  ],
+  "overlay": {
+    "file": "deploy/docker-compose.direct.yml",
+    "ports": [
+      {
+        "service": "trade-credit",
+        "host": "127.0.0.1:8101",
+        "container": 8080
+      },
+      {
+        "service": "pos-credit",
+        "host": "127.0.0.1:8102",
+        "container": 8080
+      },
+      {
+        "service": "loan-origination",
+        "host": "127.0.0.1:8103",
+        "container": 8080
+      },
+      {
+        "service": "credit-underwriting",
+        "host": "127.0.0.1:8104",
+        "container": 8080
+      },
+      {
+        "service": "surety-bonds",
+        "host": "127.0.0.1:8105",
+        "container": 8080
+      },
+      {
+        "service": "integration-hub",
+        "host": "127.0.0.1:8106",
+        "container": 8080
+      },
+      {
+        "service": "statement-analytics",
+        "host": "127.0.0.1:8107",
+        "container": 8080
+      },
+      {
+        "service": "partner-compliance",
+        "host": "127.0.0.1:8108",
+        "container": 8080
+      },
+      {
+        "service": "default-scoring",
+        "host": "127.0.0.1:8109",
+        "container": 8080
+      },
+      {
+        "service": "syndicate-desk",
+        "host": "127.0.0.1:8110",
+        "container": 8080
+      }
+    ]
+  }
+}
