@@ -517,39 +517,42 @@ def bench_java_python_parity() -> Dict[str, Any]:
 
 
 def bench_strangler_failover() -> Dict[str, Any]:
-    samples: List[Tuple[int, float, Optional[str]]] = []
+    samples: List[Tuple[float, int, float, Optional[str]]] = []
     stop_flag = threading.Event()
+    t_origin = time.perf_counter()
 
     def poller():
         while not stop_flag.is_set():
+            t_rel = time.perf_counter() - t_origin
             code, dt, data = http_get_json(f"{BASE_URL}/api/partner-compliance/service-info", timeout=3.0)
             dep = data.get("deployment") if isinstance(data, dict) else None
-            samples.append((code, dt, dep))
+            samples.append((t_rel, code, dt, dep))
             time.sleep(0.10)
 
     th = threading.Thread(target=poller, daemon=True)
     th.start()
     time.sleep(1.5)  # steady-state SERVICE phase
 
-    t_stop_cmd = time.perf_counter()
+    t_stop_rel = time.perf_counter() - t_origin
     run_cmd(["docker", "compose", "stop", "partner-compliance"], timeout=60)
     t_monolith = wait_for_service_mode("partner-compliance", "MONOLITH", timeout_s=30.0)
     time.sleep(3.5)
 
     t_start_cmd = time.perf_counter()
+    t_start_rel = t_start_cmd - t_origin
     run_cmd(["docker", "compose", "--profile", "services", "start", "partner-compliance"], timeout=120)
-    t_cutback = wait_for_service_mode("partner-compliance", "SERVICE", timeout_s=120.0)
+    wait_for_service_mode("partner-compliance", "SERVICE", timeout_s=120.0)
     cutback_total_s = time.perf_counter() - t_start_cmd
     time.sleep(1.5)
     stop_flag.set()
     th.join(timeout=5.0)
 
     total = len(samples)
-    http_200 = sum(1 for c, _, _ in samples if c == 200)
-    errors = sum(1 for c, _, _ in samples if c != 200)
-    svc_cnt = sum(1 for _, _, d in samples if d == "SERVICE")
-    mono_cnt = sum(1 for _, _, d in samples if d == "MONOLITH")
-    lats = [dt for _, dt, _ in samples]
+    http_200 = sum(1 for _, c, _, _ in samples if c == 200)
+    errors = sum(1 for _, c, _, _ in samples if c != 200)
+    svc_cnt = sum(1 for _, _, _, d in samples if d == "SERVICE")
+    mono_cnt = sum(1 for _, _, _, d in samples if d == "MONOLITH")
+    lats = [dt for _, _, dt, _ in samples]
 
     return {
         "poll_interval_ms": 100,
@@ -562,8 +565,14 @@ def bench_strangler_failover() -> Dict[str, Any]:
         "p50_ms": round(percentile(lats, 0.50), 2),
         "p95_ms": round(percentile(lats, 0.95), 2),
         "max_transition_ms": round(max(lats), 2),
+        "stop_cmd_at_s": round(t_stop_rel, 2),
+        "start_cmd_at_s": round(t_start_rel, 2),
         "cutback_to_java21_service_s": round(cutback_total_s, 2),
         "monolith_takeover_observed_s": round(t_monolith, 2),
+        "trace": [
+            {"t_s": round(t_rel, 3), "status": c, "latency_ms": round(dt, 2), "deployment": d or "UNKNOWN"}
+            for t_rel, c, dt, d in samples
+        ],
     }
 
 

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T21:43:55+00:00",
+  "generated_at": "2026-12-13T22:01:57+00:00",
   "algorithms": {
     "aml_screening": {
       "corpus_size": 120,
@@ -15,8 +15,8 @@
         "f1": 0.8701,
         "fnr": 0.23,
         "fpr": 0.0,
-        "mean_latency_us": 596.27,
-        "p95_latency_us": 911.7
+        "mean_latency_us": 768.15,
+        "p95_latency_us": 1182.7
       },
       "hybrid_multi_metric_phonetic": {
         "tp": 97,
@@ -28,8 +28,8 @@
         "f1": 0.9848,
         "fnr": 0.03,
         "fpr": 0.0,
-        "mean_latency_us": 2331.83,
-        "p95_latency_us": 3438.3
+        "mean_latency_us": 2919.79,
+        "p95_latency_us": 4217.8
       },
       "per_stratum": {
         "legal_form": {
@@ -82,7 +82,7 @@
       "convergence_sweep": [
         {
           "scenarios": 1000,
-          "elapsed_ms": 19.35,
+          "elapsed_ms": 21.7,
           "vasicek_ul": 1801406.68,
           "rwa": 22517583.56,
           "crude_el": 1586745.0,
@@ -96,7 +96,7 @@
         },
         {
           "scenarios": 5000,
-          "elapsed_ms": 87.23,
+          "elapsed_ms": 109.18,
           "vasicek_ul": 1801406.68,
           "rwa": 22517583.56,
           "crude_el": 1601766.0,
@@ -110,7 +110,7 @@
         },
         {
           "scenarios": 10000,
-          "elapsed_ms": 179.05,
+          "elapsed_ms": 216.62,
           "vasicek_ul": 1801406.68,
           "rwa": 22517583.56,
           "crude_el": 1600645.5,
@@ -124,7 +124,7 @@
         },
         {
           "scenarios": 50000,
-          "elapsed_ms": 934.84,
+          "elapsed_ms": 1976.19,
           "vasicek_ul": 1801406.68,
           "rwa": 22517583.56,
           "crude_el": 1604630.7,
@@ -152,7 +152,7 @@
           "baseline_eff_insurers": 2.642,
           "optimized_eff_insurers": 2.0,
           "kkt_residual": 0.0,
-          "solver_us": 153.3
+          "solver_us": 355.5
         },
         {
           "total_limit": 1000000.0,
@@ -166,7 +166,7 @@
           "baseline_eff_insurers": 2.642,
           "optimized_eff_insurers": 2.246,
           "kkt_residual": 0.0,
-          "solver_us": 116.9
+          "solver_us": 300.0
         },
         {
           "total_limit": 2500000.0,
@@ -180,7 +180,7 @@
           "baseline_eff_insurers": 2.642,
           "optimized_eff_insurers": 2.532,
           "kkt_residual": 0.0,
-          "solver_us": 108.2
+          "solver_us": 387.7
         },
         {
           "total_limit": 5000000.0,
@@ -194,7 +194,7 @@
           "baseline_eff_insurers": 2.642,
           "optimized_eff_insurers": 2.597,
           "kkt_residual": 9.313225746154785e-10,
-          "solver_us": 102.4
+          "solver_us": 305.4
         },
         {
           "total_limit": 10000000.0,
@@ -208,7 +208,7 @@
           "baseline_eff_insurers": 2.642,
           "optimized_eff_insurers": 2.622,
           "kkt_residual": 0.0,
-          "solver_us": 100.3
+          "solver_us": 397.4
         },
         {
           "total_limit": 13000000.0,
@@ -222,7 +222,7 @@
           "baseline_eff_insurers": 2.572,
           "optimized_eff_insurers": 2.572,
           "kkt_residual": 0.0,
-          "solver_us": 23.6
+          "solver_us": 73.9
         }
       ]
     },
@@ -309,12 +309,12 @@
         "requests": 250,
         "concurrency": 1,
         "ok_200": 250,
-        "rps": 85.6,
-        "mean_ms": 11.63,
-        "p50_ms": 14.25,
-        "p95_ms": 25.23,
-        "p99_ms": 27.41,
-        "max_ms": 28.23
+        "rps": 97.7,
+        "mean_ms": 10.17,
+        "p50_ms": 6.1,
+        "p95_ms": 25.44,
+        "p99_ms": 26.83,
+        "max_ms": 27.51
       },
       {
         "name": "Monolith (JRE 17, In-Memory)",
@@ -322,12 +322,12 @@
         "requests": 250,
         "concurrency": 1,
         "ok_200": 250,
-        "rps": 67.2,
-        "mean_ms": 14.84,
-        "p50_ms": 15.22,
-        "p95_ms": 29.94,
-        "p99_ms": 31.17,
-        "max_ms": 31.87
+        "rps": 60.5,
+        "mean_ms": 16.49,
+        "p50_ms": 12.46,
+        "p95_ms": 31.07,
+        "p99_ms": 33.16,
+        "max_ms": 34.25
       },
       {
         "name": "JRE 21 + Postgres On-Prem (Trade Credit)",
@@ -335,12 +335,12 @@
         "requests": 200,
         "concurrency": 1,
         "ok_200": 200,
-        "rps": 54.2,
-        "mean_ms": 18.36,
-        "p50_ms": 15.55,
-        "p95_ms": 32.21,
-        "p99_ms": 34.56,
-        "max_ms": 59.81
+        "rps": 51.9,
+        "mean_ms": 19.12,
+        "p50_ms": 14.47,
+        "p95_ms": 32.75,
+        "p99_ms": 34.76,
+        "max_ms": 36.59
       },
       {
         "name": "JRE 21 + Postgres Cloud-TLS (Partner Screening)",
@@ -348,12 +348,12 @@
         "requests": 200,
         "concurrency": 1,
         "ok_200": 200,
-        "rps": 47.2,
-        "mean_ms": 21.07,
-        "p50_ms": 19.99,
-        "p95_ms": 32.68,
-        "p99_ms": 35.07,
-        "max_ms": 40.36
+        "rps": 47.9,
+        "mean_ms": 20.76,
+        "p50_ms": 18.83,
+        "p95_ms": 33.69,
+        "p99_ms": 35.54,
+        "max_ms": 35.84
       },
       {
         "name": "Concurrent JRE 21 + TLS (8 workers)",
@@ -361,12 +361,12 @@
         "requests": 240,
         "concurrency": 8,
         "ok_200": 240,
-        "rps": 382.9,
-        "mean_ms": 19.91,
-        "p50_ms": 19.18,
-        "p95_ms": 28.71,
-        "p99_ms": 33.36,
-        "max_ms": 37.09
+        "rps": 333.1,
+        "mean_ms": 23.07,
+        "p50_ms": 21.86,
+        "p95_ms": 35.08,
+        "p99_ms": 38.88,
+        "max_ms": 47.39
       },
       {
         "name": "Engine: Vasicek + 10k Antithetic MC",
@@ -374,12 +374,12 @@
         "requests": 60,
         "concurrency": 1,
         "ok_200": 60,
-        "rps": 40.1,
-        "mean_ms": 24.78,
-        "p50_ms": 23.0,
-        "p95_ms": 37.41,
-        "p99_ms": 48.76,
-        "max_ms": 48.76
+        "rps": 34.2,
+        "mean_ms": 29.13,
+        "p50_ms": 28.57,
+        "p95_ms": 41.32,
+        "p99_ms": 44.19,
+        "max_ms": 44.19
       },
       {
         "name": "Engine: Hybrid AML + Kölner Phonetik",
@@ -387,12 +387,12 @@
         "requests": 200,
         "concurrency": 1,
         "ok_200": 200,
-        "rps": 54.1,
-        "mean_ms": 18.4,
-        "p50_ms": 14.88,
-        "p95_ms": 31.93,
-        "p99_ms": 34.89,
-        "max_ms": 45.96
+        "rps": 56.3,
+        "mean_ms": 17.66,
+        "p50_ms": 13.79,
+        "p95_ms": 32.1,
+        "p99_ms": 36.95,
+        "max_ms": 45.05
       },
       {
         "name": "Engine: Altman Z'' + Counterfactual Solver",
@@ -400,12 +400,12 @@
         "requests": 200,
         "concurrency": 1,
         "ok_200": 200,
-        "rps": 57.7,
-        "mean_ms": 17.25,
-        "p50_ms": 12.89,
-        "p95_ms": 31.92,
-        "p99_ms": 33.77,
-        "max_ms": 46.03
+        "rps": 62.6,
+        "mean_ms": 15.92,
+        "p50_ms": 11.13,
+        "p95_ms": 31.1,
+        "p99_ms": 32.28,
+        "max_ms": 32.99
       },
       {
         "name": "Engine: KKT Convex Syndicate Optimizer",
@@ -413,255 +413,1111 @@
         "requests": 200,
         "concurrency": 1,
         "ok_200": 200,
-        "rps": 52.0,
-        "mean_ms": 19.16,
-        "p50_ms": 17.06,
-        "p95_ms": 32.32,
-        "p99_ms": 33.1,
-        "max_ms": 34.62
+        "rps": 54.3,
+        "mean_ms": 18.34,
+        "p50_ms": 14.65,
+        "p95_ms": 33.68,
+        "p99_ms": 39.86,
+        "max_ms": 43.08
       }
     ],
     "strangler_failover": {
       "poll_interval_ms": 100,
-      "total_requests": 139,
-      "http_200": 139,
+      "total_requests": 142,
+      "http_200": 142,
       "http_errors": 0,
       "availability_pct": 100.0,
-      "served_by_service": 31,
-      "served_by_monolith_fallback": 108,
-      "p50_ms": 18.84,
-      "p95_ms": 33.32,
-      "max_transition_ms": 367.01,
-      "cutback_to_java21_service_s": 9.05,
-      "monolith_takeover_observed_s": 0.01
+      "served_by_service": 29,
+      "served_by_monolith_fallback": 113,
+      "p50_ms": 14.19,
+      "p95_ms": 28.61,
+      "max_transition_ms": 241.23,
+      "stop_cmd_at_s": 1.5,
+      "start_cmd_at_s": 6.27,
+      "cutback_to_java21_service_s": 9.06,
+      "monolith_takeover_observed_s": 0.01,
+      "trace": [
+        {
+          "t_s": 0.001,
+          "status": 200,
+          "latency_ms": 241.23,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 0.343,
+          "status": 200,
+          "latency_ms": 9.49,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 0.453,
+          "status": 200,
+          "latency_ms": 9.24,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 0.562,
+          "status": 200,
+          "latency_ms": 9.13,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 0.672,
+          "status": 200,
+          "latency_ms": 17.54,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 0.79,
+          "status": 200,
+          "latency_ms": 23.56,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 0.914,
+          "status": 200,
+          "latency_ms": 8.41,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 1.023,
+          "status": 200,
+          "latency_ms": 25.78,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 1.149,
+          "status": 200,
+          "latency_ms": 8.8,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 1.258,
+          "status": 200,
+          "latency_ms": 21.4,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 1.38,
+          "status": 200,
+          "latency_ms": 14.34,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 1.495,
+          "status": 200,
+          "latency_ms": 15.22,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 1.61,
+          "status": 200,
+          "latency_ms": 9.78,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 1.721,
+          "status": 200,
+          "latency_ms": 20.95,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 1.843,
+          "status": 200,
+          "latency_ms": 14.25,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 1.957,
+          "status": 200,
+          "latency_ms": 9.78,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 2.068,
+          "status": 200,
+          "latency_ms": 10.93,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 2.179,
+          "status": 200,
+          "latency_ms": 66.79,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 2.346,
+          "status": 200,
+          "latency_ms": 10.6,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 2.458,
+          "status": 200,
+          "latency_ms": 14.21,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 2.572,
+          "status": 200,
+          "latency_ms": 25.41,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 2.698,
+          "status": 200,
+          "latency_ms": 13.19,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 2.812,
+          "status": 200,
+          "latency_ms": 14.19,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 2.927,
+          "status": 200,
+          "latency_ms": 9.57,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 3.036,
+          "status": 200,
+          "latency_ms": 10.17,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 3.147,
+          "status": 200,
+          "latency_ms": 11.59,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 3.259,
+          "status": 200,
+          "latency_ms": 10.55,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 3.37,
+          "status": 200,
+          "latency_ms": 30.74,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 3.501,
+          "status": 200,
+          "latency_ms": 12.43,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 3.614,
+          "status": 200,
+          "latency_ms": 10.67,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 3.726,
+          "status": 200,
+          "latency_ms": 12.36,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 3.838,
+          "status": 200,
+          "latency_ms": 15.53,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 3.954,
+          "status": 200,
+          "latency_ms": 12.23,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 4.067,
+          "status": 200,
+          "latency_ms": 7.95,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 4.176,
+          "status": 200,
+          "latency_ms": 20.21,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 4.296,
+          "status": 200,
+          "latency_ms": 23.36,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 4.42,
+          "status": 200,
+          "latency_ms": 25.14,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 4.545,
+          "status": 200,
+          "latency_ms": 24.35,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 4.67,
+          "status": 200,
+          "latency_ms": 22.92,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 4.794,
+          "status": 200,
+          "latency_ms": 24.5,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 4.919,
+          "status": 200,
+          "latency_ms": 10.89,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 5.03,
+          "status": 200,
+          "latency_ms": 18.58,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 5.149,
+          "status": 200,
+          "latency_ms": 6.95,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 5.256,
+          "status": 200,
+          "latency_ms": 25.78,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 5.382,
+          "status": 200,
+          "latency_ms": 24.61,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 5.507,
+          "status": 200,
+          "latency_ms": 24.94,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 5.632,
+          "status": 200,
+          "latency_ms": 7.12,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 5.74,
+          "status": 200,
+          "latency_ms": 27.22,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 5.867,
+          "status": 200,
+          "latency_ms": 24.9,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 5.993,
+          "status": 200,
+          "latency_ms": 24.16,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 6.117,
+          "status": 200,
+          "latency_ms": 23.11,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 6.241,
+          "status": 200,
+          "latency_ms": 7.81,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 6.349,
+          "status": 200,
+          "latency_ms": 9.64,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 6.459,
+          "status": 200,
+          "latency_ms": 15.86,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 6.576,
+          "status": 200,
+          "latency_ms": 15.46,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 6.691,
+          "status": 200,
+          "latency_ms": 10.76,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 6.803,
+          "status": 200,
+          "latency_ms": 9.52,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 6.913,
+          "status": 200,
+          "latency_ms": 18.66,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 7.032,
+          "status": 200,
+          "latency_ms": 8.67,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 7.141,
+          "status": 200,
+          "latency_ms": 22.37,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 7.264,
+          "status": 200,
+          "latency_ms": 10.2,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 7.374,
+          "status": 200,
+          "latency_ms": 10.13,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 7.485,
+          "status": 200,
+          "latency_ms": 10.9,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 7.596,
+          "status": 200,
+          "latency_ms": 9.9,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 7.707,
+          "status": 200,
+          "latency_ms": 10.3,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 7.817,
+          "status": 200,
+          "latency_ms": 10.44,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 7.928,
+          "status": 200,
+          "latency_ms": 29.92,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 8.059,
+          "status": 200,
+          "latency_ms": 11.3,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 8.171,
+          "status": 200,
+          "latency_ms": 20.8,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 8.292,
+          "status": 200,
+          "latency_ms": 23.61,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 8.416,
+          "status": 200,
+          "latency_ms": 23.87,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 8.54,
+          "status": 200,
+          "latency_ms": 10.61,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 8.651,
+          "status": 200,
+          "latency_ms": 9.36,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 8.761,
+          "status": 200,
+          "latency_ms": 19.7,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 8.881,
+          "status": 200,
+          "latency_ms": 23.93,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 9.006,
+          "status": 200,
+          "latency_ms": 11.09,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 9.118,
+          "status": 200,
+          "latency_ms": 9.81,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 9.228,
+          "status": 200,
+          "latency_ms": 10.34,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 9.338,
+          "status": 200,
+          "latency_ms": 10.03,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 9.449,
+          "status": 200,
+          "latency_ms": 12.14,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 9.561,
+          "status": 200,
+          "latency_ms": 10.28,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 9.672,
+          "status": 200,
+          "latency_ms": 12.06,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 9.785,
+          "status": 200,
+          "latency_ms": 30.44,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 9.916,
+          "status": 200,
+          "latency_ms": 10.37,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 10.026,
+          "status": 200,
+          "latency_ms": 20.15,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 10.147,
+          "status": 200,
+          "latency_ms": 10.0,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 10.257,
+          "status": 200,
+          "latency_ms": 13.38,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 10.371,
+          "status": 200,
+          "latency_ms": 12.74,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 10.484,
+          "status": 200,
+          "latency_ms": 27.89,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 10.612,
+          "status": 200,
+          "latency_ms": 9.91,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 10.722,
+          "status": 200,
+          "latency_ms": 9.5,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 10.832,
+          "status": 200,
+          "latency_ms": 8.83,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 10.941,
+          "status": 200,
+          "latency_ms": 23.93,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 11.065,
+          "status": 200,
+          "latency_ms": 8.81,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 11.175,
+          "status": 200,
+          "latency_ms": 10.55,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 11.286,
+          "status": 200,
+          "latency_ms": 10.17,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 11.396,
+          "status": 200,
+          "latency_ms": 36.87,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 11.533,
+          "status": 200,
+          "latency_ms": 15.21,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 11.649,
+          "status": 200,
+          "latency_ms": 28.61,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 11.778,
+          "status": 200,
+          "latency_ms": 17.0,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 11.896,
+          "status": 200,
+          "latency_ms": 10.25,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 12.007,
+          "status": 200,
+          "latency_ms": 20.89,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 12.128,
+          "status": 200,
+          "latency_ms": 9.17,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 12.238,
+          "status": 200,
+          "latency_ms": 23.68,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 12.362,
+          "status": 200,
+          "latency_ms": 9.49,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 12.472,
+          "status": 200,
+          "latency_ms": 10.06,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 12.583,
+          "status": 200,
+          "latency_ms": 18.58,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 12.702,
+          "status": 200,
+          "latency_ms": 22.91,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 12.825,
+          "status": 200,
+          "latency_ms": 24.24,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 12.949,
+          "status": 200,
+          "latency_ms": 10.15,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 13.06,
+          "status": 200,
+          "latency_ms": 23.69,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 13.184,
+          "status": 200,
+          "latency_ms": 13.88,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 13.298,
+          "status": 200,
+          "latency_ms": 11.54,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 13.41,
+          "status": 200,
+          "latency_ms": 30.13,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 13.541,
+          "status": 200,
+          "latency_ms": 17.06,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 13.658,
+          "status": 200,
+          "latency_ms": 15.91,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 13.775,
+          "status": 200,
+          "latency_ms": 12.02,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 13.887,
+          "status": 200,
+          "latency_ms": 10.5,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 13.999,
+          "status": 200,
+          "latency_ms": 11.14,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 14.11,
+          "status": 200,
+          "latency_ms": 10.21,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 14.221,
+          "status": 200,
+          "latency_ms": 8.86,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 14.33,
+          "status": 200,
+          "latency_ms": 24.38,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 14.455,
+          "status": 200,
+          "latency_ms": 23.92,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 14.579,
+          "status": 200,
+          "latency_ms": 15.42,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 14.695,
+          "status": 200,
+          "latency_ms": 8.19,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 14.804,
+          "status": 200,
+          "latency_ms": 8.85,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 14.913,
+          "status": 200,
+          "latency_ms": 17.2,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 15.03,
+          "status": 200,
+          "latency_ms": 24.43,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 15.155,
+          "status": 200,
+          "latency_ms": 24.38,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 15.28,
+          "status": 200,
+          "latency_ms": 9.62,
+          "deployment": "MONOLITH"
+        },
+        {
+          "t_s": 15.39,
+          "status": 200,
+          "latency_ms": 27.15,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 15.518,
+          "status": 200,
+          "latency_ms": 24.2,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 15.642,
+          "status": 200,
+          "latency_ms": 22.61,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 15.765,
+          "status": 200,
+          "latency_ms": 27.45,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 15.893,
+          "status": 200,
+          "latency_ms": 20.51,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 16.014,
+          "status": 200,
+          "latency_ms": 20.66,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 16.135,
+          "status": 200,
+          "latency_ms": 27.45,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 16.263,
+          "status": 200,
+          "latency_ms": 23.98,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 16.387,
+          "status": 200,
+          "latency_ms": 20.43,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 16.508,
+          "status": 200,
+          "latency_ms": 8.28,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 16.617,
+          "status": 200,
+          "latency_ms": 11.56,
+          "deployment": "SERVICE"
+        },
+        {
+          "t_s": 16.729,
+          "status": 200,
+          "latency_ms": 19.89,
+          "deployment": "SERVICE"
+        }
+      ]
     },
     "db_isolation_recovery": {
       "cross_db_dns_blocked": true,
       "db_published_host_ports": 0,
       "outage_status_code": 503,
-      "hikari_fail_fast_ms": 2035.03,
+      "hikari_fail_fast_ms": 2029.71,
       "sibling_services_healthy": "9/9",
       "zero_restart_recovered": true,
-      "recovery_time_s": 1.1
+      "recovery_time_s": 1.81
     },
     "container_footprint": {
       "container_count": 26,
-      "total_mib": 2523.41,
-      "total_gib": 2.46,
+      "total_mib": 2631.18,
+      "total_gib": 2.57,
       "by_group": {
         "gateway": {
           "count": 1,
-          "total_mib": 14.65,
-          "min_mib": 14.65,
-          "max_mib": 14.65
+          "total_mib": 14.73,
+          "min_mib": 14.73,
+          "max_mib": 14.73
         },
         "monolith": {
           "count": 1,
-          "total_mib": 183.3,
-          "min_mib": 183.3,
-          "max_mib": 183.3
+          "total_mib": 165.2,
+          "min_mib": 165.2,
+          "max_mib": 165.2
         },
         "product": {
           "count": 10,
-          "total_mib": 1879.3,
-          "min_mib": 179.0,
-          "max_mib": 202.5
+          "total_mib": 2000.6,
+          "min_mib": 185.6,
+          "max_mib": 221.0
         },
         "database": {
           "count": 10,
-          "total_mib": 316.31,
-          "min_mib": 13.04,
-          "max_mib": 34.79
+          "total_mib": 318.71,
+          "min_mib": 13.07,
+          "max_mib": 35.73
         },
         "monitoring": {
           "count": 4,
-          "total_mib": 129.85,
-          "min_mib": 0.6,
-          "max_mib": 81.13
+          "total_mib": 131.94,
+          "min_mib": 0.79,
+          "max_mib": 85.9
         }
       },
       "containers": [
         {
           "name": "CloudHosting_credit-underwriting-db",
           "group": "database",
-          "mem_mib": 33.64,
-          "raw_mem": "33.64MiB / 128MiB",
-          "cpu": "0.00%"
+          "mem_mib": 34.18,
+          "raw_mem": "34.18MiB / 128MiB",
+          "cpu": "0.06%"
         },
         {
           "name": "CloudHosting_default-scoring-db",
           "group": "database",
-          "mem_mib": 34.79,
-          "raw_mem": "34.79MiB / 128MiB",
-          "cpu": "0.05%"
+          "mem_mib": 34.54,
+          "raw_mem": "34.54MiB / 128MiB",
+          "cpu": "0.01%"
         },
         {
           "name": "CloudHosting_partner-compliance-db",
           "group": "database",
-          "mem_mib": 13.04,
-          "raw_mem": "13.04MiB / 128MiB",
-          "cpu": "0.21%"
+          "mem_mib": 13.07,
+          "raw_mem": "13.07MiB / 128MiB",
+          "cpu": "1.75%"
         },
         {
           "name": "CloudHosting_statement-analytics-db",
           "group": "database",
-          "mem_mib": 33.18,
-          "raw_mem": "33.18MiB / 128MiB",
-          "cpu": "0.09%"
+          "mem_mib": 33.75,
+          "raw_mem": "33.75MiB / 128MiB",
+          "cpu": "4.25%"
         },
         {
           "name": "CloudHosting_syndicate-desk-db",
           "group": "database",
-          "mem_mib": 33.66,
-          "raw_mem": "33.66MiB / 128MiB",
-          "cpu": "0.12%"
+          "mem_mib": 35.73,
+          "raw_mem": "35.73MiB / 128MiB",
+          "cpu": "0.01%"
         },
         {
           "name": "OnPremises_integration-hub-db",
           "group": "database",
-          "mem_mib": 32.77,
-          "raw_mem": "32.77MiB / 128MiB",
-          "cpu": "0.00%"
+          "mem_mib": 33.4,
+          "raw_mem": "33.4MiB / 128MiB",
+          "cpu": "0.05%"
         },
         {
           "name": "OnPremises_loan-origination-db",
           "group": "database",
-          "mem_mib": 33.36,
-          "raw_mem": "33.36MiB / 128MiB",
-          "cpu": "6.54%"
+          "mem_mib": 33.32,
+          "raw_mem": "33.32MiB / 128MiB",
+          "cpu": "0.06%"
         },
         {
           "name": "OnPremises_pos-credit-db",
           "group": "database",
-          "mem_mib": 33.49,
-          "raw_mem": "33.49MiB / 128MiB",
-          "cpu": "0.03%"
+          "mem_mib": 34.03,
+          "raw_mem": "34.03MiB / 128MiB",
+          "cpu": "3.62%"
         },
         {
           "name": "OnPremises_surety-bonds-db",
           "group": "database",
-          "mem_mib": 34.37,
-          "raw_mem": "34.37MiB / 128MiB",
-          "cpu": "0.00%"
+          "mem_mib": 33.05,
+          "raw_mem": "33.05MiB / 128MiB",
+          "cpu": "3.69%"
         },
         {
           "name": "OnPremises_trade-credit-db",
           "group": "database",
-          "mem_mib": 34.01,
-          "raw_mem": "34.01MiB / 128MiB",
-          "cpu": "6.81%"
+          "mem_mib": 33.64,
+          "raw_mem": "33.64MiB / 128MiB",
+          "cpu": "0.01%"
         },
         {
           "name": "risk-platform-frontend-1",
           "group": "gateway",
-          "mem_mib": 14.65,
-          "raw_mem": "14.65MiB / 128MiB",
-          "cpu": "0.85%"
+          "mem_mib": 14.73,
+          "raw_mem": "14.73MiB / 128MiB",
+          "cpu": "0.33%"
         },
         {
           "name": "risk-platform-grafana-1",
           "group": "monitoring",
-          "mem_mib": 81.13,
-          "raw_mem": "81.13MiB / 256MiB",
-          "cpu": "0.43%"
+          "mem_mib": 85.9,
+          "raw_mem": "85.9MiB / 256MiB",
+          "cpu": "0.45%"
         },
         {
           "name": "risk-platform-ki-auditor-1",
           "group": "monitoring",
-          "mem_mib": 13.89,
-          "raw_mem": "13.89MiB / 128MiB",
-          "cpu": "0.03%"
+          "mem_mib": 13.93,
+          "raw_mem": "13.93MiB / 128MiB",
+          "cpu": "0.01%"
         },
         {
           "name": "risk-platform-prometheus-1",
           "group": "monitoring",
-          "mem_mib": 34.23,
-          "raw_mem": "34.23MiB / 256MiB",
-          "cpu": "2.13%"
+          "mem_mib": 31.32,
+          "raw_mem": "31.32MiB / 256MiB",
+          "cpu": "0.86%"
         },
         {
           "name": "risk-platform-traffic-1",
           "group": "monitoring",
-          "mem_mib": 0.6,
-          "raw_mem": "612KiB / 32MiB",
-          "cpu": "2.24%"
+          "mem_mib": 0.79,
+          "raw_mem": "804KiB / 32MiB",
+          "cpu": "1.30%"
         },
         {
           "name": "risk-platform-backend-1",
           "group": "monolith",
-          "mem_mib": 183.3,
-          "raw_mem": "183.3MiB / 512MiB",
-          "cpu": "5.27%"
+          "mem_mib": 165.2,
+          "raw_mem": "165.2MiB / 512MiB",
+          "cpu": "0.16%"
         },
         {
           "name": "risk-platform-credit-underwriting-1",
           "group": "product",
-          "mem_mib": 185.9,
-          "raw_mem": "185.9MiB / 320MiB",
-          "cpu": "0.28%"
+          "mem_mib": 202.5,
+          "raw_mem": "202.5MiB / 320MiB",
+          "cpu": "6.87%"
         },
         {
           "name": "risk-platform-default-scoring-1",
           "group": "product",
-          "mem_mib": 202.5,
-          "raw_mem": "202.5MiB / 320MiB",
-          "cpu": "0.93%"
+          "mem_mib": 221.0,
+          "raw_mem": "221MiB / 320MiB",
+          "cpu": "4.14%"
         },
         {
           "name": "risk-platform-integration-hub-1",
           "group": "product",
-          "mem_mib": 179.0,
-          "raw_mem": "179MiB / 320MiB",
-          "cpu": "0.24%"
+          "mem_mib": 192.1,
+          "raw_mem": "192.1MiB / 320MiB",
+          "cpu": "2.63%"
         },
         {
           "name": "risk-platform-loan-origination-1",
           "group": "product",
-          "mem_mib": 185.0,
-          "raw_mem": "185MiB / 320MiB",
-          "cpu": "12.59%"
+          "mem_mib": 186.8,
+          "raw_mem": "186.8MiB / 320MiB",
+          "cpu": "1.05%"
         },
         {
           "name": "risk-platform-partner-compliance-1",
           "group": "product",
-          "mem_mib": 192.3,
-          "raw_mem": "192.3MiB / 320MiB",
-          "cpu": "5.60%"
+          "mem_mib": 185.6,
+          "raw_mem": "185.6MiB / 320MiB",
+          "cpu": "9.51%"
         },
         {
           "name": "risk-platform-pos-credit-1",
           "group": "product",
-          "mem_mib": 180.6,
-          "raw_mem": "180.6MiB / 320MiB",
-          "cpu": "11.12%"
+          "mem_mib": 204.7,
+          "raw_mem": "204.7MiB / 320MiB",
+          "cpu": "0.17%"
         },
         {
           "name": "risk-platform-statement-analytics-1",
           "group": "product",
-          "mem_mib": 195.5,
-          "raw_mem": "195.5MiB / 320MiB",
-          "cpu": "0.61%"
+          "mem_mib": 210.2,
+          "raw_mem": "210.2MiB / 320MiB",
+          "cpu": "3.91%"
         },
         {
           "name": "risk-platform-surety-bonds-1",
           "group": "product",
-          "mem_mib": 187.9,
-          "raw_mem": "187.9MiB / 320MiB",
-          "cpu": "5.94%"
+          "mem_mib": 190.9,
+          "raw_mem": "190.9MiB / 320MiB",
+          "cpu": "1.65%"
         },
         {
           "name": "risk-platform-syndicate-desk-1",
           "group": "product",
-          "mem_mib": 186.0,
-          "raw_mem": "186MiB / 320MiB",
-          "cpu": "1.54%"
+          "mem_mib": 209.6,
+          "raw_mem": "209.6MiB / 320MiB",
+          "cpu": "0.16%"
         },
         {
           "name": "risk-platform-trade-credit-1",
           "group": "product",
-          "mem_mib": 184.6,
-          "raw_mem": "184.6MiB / 320MiB",
-          "cpu": "1.82%"
+          "mem_mib": 197.2,
+          "raw_mem": "197.2MiB / 320MiB",
+          "cpu": "4.98%"
         }
       ]
     }
